@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Distributes the entries (images) in a training dataset across the
 -- training dataset and the test dataset for a project.
 -- @DistributeDatasetEntries@ moves 20% of the training dataset images to

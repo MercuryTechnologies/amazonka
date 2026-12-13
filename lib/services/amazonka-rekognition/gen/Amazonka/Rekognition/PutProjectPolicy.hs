@@ -20,11 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Attaches a project policy to a Amazon Rekognition Custom Labels project
 -- in a trusting AWS account. A project policy specifies that a trusted AWS
 -- account can copy a model version from a trusting AWS account to a
 -- project in the trusted AWS account. To copy a model version you use the
--- CopyProjectVersion operation.
+-- CopyProjectVersion operation. Only applies to Custom Labels projects.
 --
 -- For more information about the format of a project policy document, see
 -- Attaching a project policy (SDK) in the /Amazon Rekognition Custom
@@ -40,6 +42,9 @@
 -- ListProjectPolicies.
 --
 -- You copy a model version by calling CopyProjectVersion.
+--
+-- This operation requires permissions to perform the
+-- @rekognition:PutProjectPolicy@ action.
 module Amazonka.Rekognition.PutProjectPolicy
   ( -- * Creating a Request
     PutProjectPolicy (..),
@@ -178,10 +183,10 @@ instance Prelude.Hashable PutProjectPolicy where
 
 instance Prelude.NFData PutProjectPolicy where
   rnf PutProjectPolicy' {..} =
-    Prelude.rnf policyRevisionId `Prelude.seq`
-      Prelude.rnf projectArn `Prelude.seq`
-        Prelude.rnf policyName `Prelude.seq`
-          Prelude.rnf policyDocument
+    Prelude.rnf policyRevisionId
+      `Prelude.seq` Prelude.rnf projectArn
+      `Prelude.seq` Prelude.rnf policyName
+      `Prelude.seq` Prelude.rnf policyDocument
 
 instance Data.ToHeaders PutProjectPolicy where
   toHeaders =
@@ -258,5 +263,5 @@ putProjectPolicyResponse_httpStatus = Lens.lens (\PutProjectPolicyResponse' {htt
 
 instance Prelude.NFData PutProjectPolicyResponse where
   rnf PutProjectPolicyResponse' {..} =
-    Prelude.rnf policyRevisionId `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf policyRevisionId
+      `Prelude.seq` Prelude.rnf httpStatus

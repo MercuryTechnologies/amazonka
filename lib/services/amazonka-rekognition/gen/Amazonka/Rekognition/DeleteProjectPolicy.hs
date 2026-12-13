@@ -20,11 +20,16 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Deletes an existing project policy.
 --
 -- To get a list of project policies attached to a project, call
 -- ListProjectPolicies. To attach a project policy to a project, call
 -- PutProjectPolicy.
+--
+-- This operation requires permissions to perform the
+-- @rekognition:DeleteProjectPolicy@ action.
 module Amazonka.Rekognition.DeleteProjectPolicy
   ( -- * Creating a Request
     DeleteProjectPolicy (..),
@@ -127,9 +132,9 @@ instance Prelude.Hashable DeleteProjectPolicy where
 
 instance Prelude.NFData DeleteProjectPolicy where
   rnf DeleteProjectPolicy' {..} =
-    Prelude.rnf policyRevisionId `Prelude.seq`
-      Prelude.rnf projectArn `Prelude.seq`
-        Prelude.rnf policyName
+    Prelude.rnf policyRevisionId
+      `Prelude.seq` Prelude.rnf projectArn
+      `Prelude.seq` Prelude.rnf policyName
 
 instance Data.ToHeaders DeleteProjectPolicy where
   toHeaders =

@@ -20,6 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- Service availability notice: Streaming Video and Bulk Image Analysis is
+-- no longer available to new customers. For more information, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html Rekognition feature availability changes>.
+--
+-- __This change does not impact the availability of other Amazon
+-- Rekognition features.__
+--
 -- Starts processing a stream processor. You create a stream processor by
 -- calling CreateStreamProcessor. To tell @StartStreamProcessor@ which
 -- stream processor to start, use the value of the @Name@ field specified
@@ -160,9 +167,9 @@ instance Prelude.Hashable StartStreamProcessor where
 
 instance Prelude.NFData StartStreamProcessor where
   rnf StartStreamProcessor' {..} =
-    Prelude.rnf startSelector `Prelude.seq`
-      Prelude.rnf stopSelector `Prelude.seq`
-        Prelude.rnf name
+    Prelude.rnf startSelector
+      `Prelude.seq` Prelude.rnf stopSelector
+      `Prelude.seq` Prelude.rnf name
 
 instance Data.ToHeaders StartStreamProcessor where
   toHeaders =
@@ -236,5 +243,5 @@ startStreamProcessorResponse_httpStatus = Lens.lens (\StartStreamProcessorRespon
 
 instance Prelude.NFData StartStreamProcessorResponse where
   rnf StartStreamProcessorResponse' {..} =
-    Prelude.rnf sessionId `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf sessionId
+      `Prelude.seq` Prelude.rnf httpStatus

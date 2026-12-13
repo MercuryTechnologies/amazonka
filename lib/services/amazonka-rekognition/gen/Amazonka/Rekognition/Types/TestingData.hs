@@ -26,17 +26,15 @@ import qualified Amazonka.Prelude as Prelude
 import Amazonka.Rekognition.Types.Asset
 
 -- | The dataset used for testing. Optionally, if @AutoCreate@ is set, Amazon
--- Rekognition Custom Labels uses the training dataset to create a test
--- dataset with a temporary split of the training dataset.
+-- Rekognition uses the training dataset to create a test dataset with a
+-- temporary split of the training dataset.
 --
 -- /See:/ 'newTestingData' smart constructor.
 data TestingData = TestingData'
   { -- | The assets used for testing.
     assets :: Prelude.Maybe [Asset],
-    -- | If specified, Amazon Rekognition Custom Labels temporarily splits the
-    -- training dataset (80%) to create a test dataset (20%) for the training
-    -- job. After training completes, the test dataset is not stored and the
-    -- training dataset reverts to its previous size.
+    -- | If specified, Rekognition splits training dataset to create a test
+    -- dataset for the training job.
     autoCreate :: Prelude.Maybe Prelude.Bool
   }
   deriving (Prelude.Eq, Prelude.Read, Prelude.Show, Prelude.Generic)
@@ -51,10 +49,8 @@ data TestingData = TestingData'
 --
 -- 'assets', 'testingData_assets' - The assets used for testing.
 --
--- 'autoCreate', 'testingData_autoCreate' - If specified, Amazon Rekognition Custom Labels temporarily splits the
--- training dataset (80%) to create a test dataset (20%) for the training
--- job. After training completes, the test dataset is not stored and the
--- training dataset reverts to its previous size.
+-- 'autoCreate', 'testingData_autoCreate' - If specified, Rekognition splits training dataset to create a test
+-- dataset for the training job.
 newTestingData ::
   TestingData
 newTestingData =
@@ -67,10 +63,8 @@ newTestingData =
 testingData_assets :: Lens.Lens' TestingData (Prelude.Maybe [Asset])
 testingData_assets = Lens.lens (\TestingData' {assets} -> assets) (\s@TestingData' {} a -> s {assets = a} :: TestingData) Prelude.. Lens.mapping Lens.coerced
 
--- | If specified, Amazon Rekognition Custom Labels temporarily splits the
--- training dataset (80%) to create a test dataset (20%) for the training
--- job. After training completes, the test dataset is not stored and the
--- training dataset reverts to its previous size.
+-- | If specified, Rekognition splits training dataset to create a test
+-- dataset for the training job.
 testingData_autoCreate :: Lens.Lens' TestingData (Prelude.Maybe Prelude.Bool)
 testingData_autoCreate = Lens.lens (\TestingData' {autoCreate} -> autoCreate) (\s@TestingData' {} a -> s {autoCreate = a} :: TestingData)
 
@@ -92,8 +86,8 @@ instance Prelude.Hashable TestingData where
 
 instance Prelude.NFData TestingData where
   rnf TestingData' {..} =
-    Prelude.rnf assets `Prelude.seq`
-      Prelude.rnf autoCreate
+    Prelude.rnf assets
+      `Prelude.seq` Prelude.rnf autoCreate
 
 instance Data.ToJSON TestingData where
   toJSON TestingData' {..} =

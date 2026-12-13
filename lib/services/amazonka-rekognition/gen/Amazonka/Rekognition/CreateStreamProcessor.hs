@@ -20,6 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- Service availability notice: Streaming Video and Bulk Image Analysis is
+-- no longer available to new customers. For more information, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html Rekognition feature availability changes>.
+--
+-- __This change does not impact the availability of other Amazon
+-- Rekognition features.__
+--
 -- Creates an Amazon Rekognition stream processor that you can use to
 -- detect and recognize faces or to detect labels in a streaming video.
 --
@@ -29,22 +36,24 @@
 --
 -- -   If you are creating a stream processor for detecting faces, you
 --     provide as input a Kinesis video stream (@Input@) and a Kinesis data
---     stream (@Output@) stream. You also specify the face recognition
---     criteria in @Settings@. For example, the collection containing faces
---     that you want to recognize. After you have finished analyzing a
---     streaming video, use StopStreamProcessor to stop processing.
+--     stream (@Output@) stream for receiving the output. You must use the
+--     @FaceSearch@ option in @Settings@, specifying the collection that
+--     contains the faces you want to recognize. After you have finished
+--     analyzing a streaming video, use StopStreamProcessor to stop
+--     processing.
 --
 -- -   If you are creating a stream processor to detect labels, you provide
 --     as input a Kinesis video stream (@Input@), Amazon S3 bucket
 --     information (@Output@), and an Amazon SNS topic ARN
 --     (@NotificationChannel@). You can also provide a KMS key ID to
 --     encrypt the data sent to your Amazon S3 bucket. You specify what you
---     want to detect in @ConnectedHomeSettings@, such as people, packages
---     and people, or pets, people, and packages. You can also specify
---     where in the frame you want Amazon Rekognition to monitor with
---     @RegionsOfInterest@. When you run the StartStreamProcessor operation
---     on a label detection stream processor, you input start and stop
---     information to determine the length of the processing time.
+--     want to detect by using the @ConnectedHome@ option in settings, and
+--     selecting one of the following: @PERSON@, @PET@, @PACKAGE@, @ALL@
+--     You can also specify where in the frame you want Amazon Rekognition
+--     to monitor with @RegionsOfInterest@. When you run the
+--     StartStreamProcessor operation on a label detection stream
+--     processor, you input start and stop information to determine the
+--     length of the processing time.
 --
 -- Use @Name@ to assign an identifier for the stream processor. You use
 -- @Name@ to manage the stream processor. For example, you can start
@@ -345,16 +354,16 @@ instance Prelude.Hashable CreateStreamProcessor where
 
 instance Prelude.NFData CreateStreamProcessor where
   rnf CreateStreamProcessor' {..} =
-    Prelude.rnf dataSharingPreference `Prelude.seq`
-      Prelude.rnf kmsKeyId `Prelude.seq`
-        Prelude.rnf notificationChannel `Prelude.seq`
-          Prelude.rnf regionsOfInterest `Prelude.seq`
-            Prelude.rnf tags `Prelude.seq`
-              Prelude.rnf input `Prelude.seq`
-                Prelude.rnf output `Prelude.seq`
-                  Prelude.rnf name `Prelude.seq`
-                    Prelude.rnf settings `Prelude.seq`
-                      Prelude.rnf roleArn
+    Prelude.rnf dataSharingPreference
+      `Prelude.seq` Prelude.rnf kmsKeyId
+      `Prelude.seq` Prelude.rnf notificationChannel
+      `Prelude.seq` Prelude.rnf regionsOfInterest
+      `Prelude.seq` Prelude.rnf tags
+      `Prelude.seq` Prelude.rnf input
+      `Prelude.seq` Prelude.rnf output
+      `Prelude.seq` Prelude.rnf name
+      `Prelude.seq` Prelude.rnf settings
+      `Prelude.seq` Prelude.rnf roleArn
 
 instance Data.ToHeaders CreateStreamProcessor where
   toHeaders =
@@ -438,5 +447,5 @@ createStreamProcessorResponse_httpStatus = Lens.lens (\CreateStreamProcessorResp
 
 instance Prelude.NFData CreateStreamProcessorResponse where
   rnf CreateStreamProcessorResponse' {..} =
-    Prelude.rnf streamProcessorArn `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf streamProcessorArn
+      `Prelude.seq` Prelude.rnf httpStatus

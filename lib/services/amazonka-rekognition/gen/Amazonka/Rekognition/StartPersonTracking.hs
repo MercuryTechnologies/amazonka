@@ -20,6 +20,12 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- /End of support notice:/ On October 31, 2025, AWS will discontinue
+-- support for Amazon Rekognition People Pathing. After October 31, 2025,
+-- you will no longer be able to use the Rekognition People Pathing
+-- capability. For more information, visit this
+-- <https://aws.amazon.com/blogs/machine-learning/transitioning-from-amazon-rekognition-people-pathing-exploring-other-alternatives/ blog post>.
+--
 -- Starts the asynchronous tracking of a person\'s path in a stored video.
 --
 -- Amazon Rekognition Video can track the path of people in a video stored
@@ -174,10 +180,10 @@ instance Prelude.Hashable StartPersonTracking where
 
 instance Prelude.NFData StartPersonTracking where
   rnf StartPersonTracking' {..} =
-    Prelude.rnf clientRequestToken `Prelude.seq`
-      Prelude.rnf jobTag `Prelude.seq`
-        Prelude.rnf notificationChannel `Prelude.seq`
-          Prelude.rnf video
+    Prelude.rnf clientRequestToken
+      `Prelude.seq` Prelude.rnf jobTag
+      `Prelude.seq` Prelude.rnf notificationChannel
+      `Prelude.seq` Prelude.rnf video
 
 instance Data.ToHeaders StartPersonTracking where
   toHeaders =
@@ -257,5 +263,5 @@ startPersonTrackingResponse_httpStatus = Lens.lens (\StartPersonTrackingResponse
 
 instance Prelude.NFData StartPersonTrackingResponse where
   rnf StartPersonTrackingResponse' {..} =
-    Prelude.rnf jobId `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf jobId
+      `Prelude.seq` Prelude.rnf httpStatus

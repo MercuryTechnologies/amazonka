@@ -23,6 +23,8 @@ import qualified Amazonka.Core as Core
 import qualified Amazonka.Core.Lens.Internal as Lens
 import qualified Amazonka.Data as Data
 import qualified Amazonka.Prelude as Prelude
+import Amazonka.Rekognition.Types.CustomizationFeature
+import Amazonka.Rekognition.Types.CustomizationFeatureConfig
 import Amazonka.Rekognition.Types.EvaluationResult
 import Amazonka.Rekognition.Types.GroundTruthManifest
 import Amazonka.Rekognition.Types.OutputConfig
@@ -30,11 +32,13 @@ import Amazonka.Rekognition.Types.ProjectVersionStatus
 import Amazonka.Rekognition.Types.TestingDataResult
 import Amazonka.Rekognition.Types.TrainingDataResult
 
--- | A description of a version of an Amazon Rekognition Custom Labels model.
+-- | A description of a version of a Amazon Rekognition project version.
 --
 -- /See:/ 'newProjectVersionDescription' smart constructor.
 data ProjectVersionDescription = ProjectVersionDescription'
-  { -- | The duration, in seconds, that you were billed for a successful training
+  { -- | The base detection model version used to create the project version.
+    baseModelVersion :: Prelude.Maybe Prelude.Text,
+    -- | The duration, in seconds, that you were billed for a successful training
     -- of the model version. This value is only returned if the model version
     -- has been successfully trained.
     billableTrainingTimeInSeconds :: Prelude.Maybe Prelude.Natural,
@@ -43,22 +47,26 @@ data ProjectVersionDescription = ProjectVersionDescription'
     -- | The training results. @EvaluationResult@ is only returned if training is
     -- successful.
     evaluationResult :: Prelude.Maybe EvaluationResult,
+    -- | The feature that was customized.
+    feature :: Prelude.Maybe CustomizationFeature,
+    -- | Feature specific configuration that was applied during training.
+    featureConfig :: Prelude.Maybe CustomizationFeatureConfig,
     -- | The identifer for the AWS Key Management Service key (AWS KMS key) that
     -- was used to encrypt the model during training.
     kmsKeyId :: Prelude.Maybe Prelude.Text,
     -- | The location of the summary manifest. The summary manifest provides
     -- aggregate data validation results for the training and test datasets.
     manifestSummary :: Prelude.Maybe GroundTruthManifest,
-    -- | The maximum number of inference units Amazon Rekognition Custom Labels
-    -- uses to auto-scale the model. For more information, see
-    -- StartProjectVersion.
-    maxInferenceUnits :: Prelude.Maybe Prelude.Natural,
-    -- | The minimum number of inference units used by the model. For more
+    -- | The maximum number of inference units Amazon Rekognition uses to
+    -- auto-scale the model. Applies only to Custom Labels projects. For more
     -- information, see StartProjectVersion.
+    maxInferenceUnits :: Prelude.Maybe Prelude.Natural,
+    -- | The minimum number of inference units used by the model. Applies only to
+    -- Custom Labels projects. For more information, see StartProjectVersion.
     minInferenceUnits :: Prelude.Maybe Prelude.Natural,
     -- | The location where training results are saved.
     outputConfig :: Prelude.Maybe OutputConfig,
-    -- | The Amazon Resource Name (ARN) of the model version.
+    -- | The Amazon Resource Name (ARN) of the project version.
     projectVersionArn :: Prelude.Maybe Prelude.Text,
     -- | If the model version was copied from a different project,
     -- @SourceProjectVersionArn@ contains the ARN of the source model version.
@@ -72,7 +80,9 @@ data ProjectVersionDescription = ProjectVersionDescription'
     -- | Contains information about the training results.
     trainingDataResult :: Prelude.Maybe TrainingDataResult,
     -- | The Unix date and time that training of the model ended.
-    trainingEndTimestamp :: Prelude.Maybe Data.POSIX
+    trainingEndTimestamp :: Prelude.Maybe Data.POSIX,
+    -- | A user-provided description of the project version.
+    versionDescription :: Prelude.Maybe Prelude.Text
   }
   deriving (Prelude.Eq, Prelude.Read, Prelude.Show, Prelude.Generic)
 
@@ -84,6 +94,8 @@ data ProjectVersionDescription = ProjectVersionDescription'
 -- The following record fields are available, with the corresponding lenses provided
 -- for backwards compatibility:
 --
+-- 'baseModelVersion', 'projectVersionDescription_baseModelVersion' - The base detection model version used to create the project version.
+--
 -- 'billableTrainingTimeInSeconds', 'projectVersionDescription_billableTrainingTimeInSeconds' - The duration, in seconds, that you were billed for a successful training
 -- of the model version. This value is only returned if the model version
 -- has been successfully trained.
@@ -93,22 +105,26 @@ data ProjectVersionDescription = ProjectVersionDescription'
 -- 'evaluationResult', 'projectVersionDescription_evaluationResult' - The training results. @EvaluationResult@ is only returned if training is
 -- successful.
 --
+-- 'feature', 'projectVersionDescription_feature' - The feature that was customized.
+--
+-- 'featureConfig', 'projectVersionDescription_featureConfig' - Feature specific configuration that was applied during training.
+--
 -- 'kmsKeyId', 'projectVersionDescription_kmsKeyId' - The identifer for the AWS Key Management Service key (AWS KMS key) that
 -- was used to encrypt the model during training.
 --
 -- 'manifestSummary', 'projectVersionDescription_manifestSummary' - The location of the summary manifest. The summary manifest provides
 -- aggregate data validation results for the training and test datasets.
 --
--- 'maxInferenceUnits', 'projectVersionDescription_maxInferenceUnits' - The maximum number of inference units Amazon Rekognition Custom Labels
--- uses to auto-scale the model. For more information, see
--- StartProjectVersion.
---
--- 'minInferenceUnits', 'projectVersionDescription_minInferenceUnits' - The minimum number of inference units used by the model. For more
+-- 'maxInferenceUnits', 'projectVersionDescription_maxInferenceUnits' - The maximum number of inference units Amazon Rekognition uses to
+-- auto-scale the model. Applies only to Custom Labels projects. For more
 -- information, see StartProjectVersion.
+--
+-- 'minInferenceUnits', 'projectVersionDescription_minInferenceUnits' - The minimum number of inference units used by the model. Applies only to
+-- Custom Labels projects. For more information, see StartProjectVersion.
 --
 -- 'outputConfig', 'projectVersionDescription_outputConfig' - The location where training results are saved.
 --
--- 'projectVersionArn', 'projectVersionDescription_projectVersionArn' - The Amazon Resource Name (ARN) of the model version.
+-- 'projectVersionArn', 'projectVersionDescription_projectVersionArn' - The Amazon Resource Name (ARN) of the project version.
 --
 -- 'sourceProjectVersionArn', 'projectVersionDescription_sourceProjectVersionArn' - If the model version was copied from a different project,
 -- @SourceProjectVersionArn@ contains the ARN of the source model version.
@@ -122,14 +138,19 @@ data ProjectVersionDescription = ProjectVersionDescription'
 -- 'trainingDataResult', 'projectVersionDescription_trainingDataResult' - Contains information about the training results.
 --
 -- 'trainingEndTimestamp', 'projectVersionDescription_trainingEndTimestamp' - The Unix date and time that training of the model ended.
+--
+-- 'versionDescription', 'projectVersionDescription_versionDescription' - A user-provided description of the project version.
 newProjectVersionDescription ::
   ProjectVersionDescription
 newProjectVersionDescription =
   ProjectVersionDescription'
-    { billableTrainingTimeInSeconds =
+    { baseModelVersion =
         Prelude.Nothing,
+      billableTrainingTimeInSeconds = Prelude.Nothing,
       creationTimestamp = Prelude.Nothing,
       evaluationResult = Prelude.Nothing,
+      feature = Prelude.Nothing,
+      featureConfig = Prelude.Nothing,
       kmsKeyId = Prelude.Nothing,
       manifestSummary = Prelude.Nothing,
       maxInferenceUnits = Prelude.Nothing,
@@ -141,8 +162,13 @@ newProjectVersionDescription =
       statusMessage = Prelude.Nothing,
       testingDataResult = Prelude.Nothing,
       trainingDataResult = Prelude.Nothing,
-      trainingEndTimestamp = Prelude.Nothing
+      trainingEndTimestamp = Prelude.Nothing,
+      versionDescription = Prelude.Nothing
     }
+
+-- | The base detection model version used to create the project version.
+projectVersionDescription_baseModelVersion :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.Text)
+projectVersionDescription_baseModelVersion = Lens.lens (\ProjectVersionDescription' {baseModelVersion} -> baseModelVersion) (\s@ProjectVersionDescription' {} a -> s {baseModelVersion = a} :: ProjectVersionDescription)
 
 -- | The duration, in seconds, that you were billed for a successful training
 -- of the model version. This value is only returned if the model version
@@ -159,6 +185,14 @@ projectVersionDescription_creationTimestamp = Lens.lens (\ProjectVersionDescript
 projectVersionDescription_evaluationResult :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe EvaluationResult)
 projectVersionDescription_evaluationResult = Lens.lens (\ProjectVersionDescription' {evaluationResult} -> evaluationResult) (\s@ProjectVersionDescription' {} a -> s {evaluationResult = a} :: ProjectVersionDescription)
 
+-- | The feature that was customized.
+projectVersionDescription_feature :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe CustomizationFeature)
+projectVersionDescription_feature = Lens.lens (\ProjectVersionDescription' {feature} -> feature) (\s@ProjectVersionDescription' {} a -> s {feature = a} :: ProjectVersionDescription)
+
+-- | Feature specific configuration that was applied during training.
+projectVersionDescription_featureConfig :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe CustomizationFeatureConfig)
+projectVersionDescription_featureConfig = Lens.lens (\ProjectVersionDescription' {featureConfig} -> featureConfig) (\s@ProjectVersionDescription' {} a -> s {featureConfig = a} :: ProjectVersionDescription)
+
 -- | The identifer for the AWS Key Management Service key (AWS KMS key) that
 -- was used to encrypt the model during training.
 projectVersionDescription_kmsKeyId :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.Text)
@@ -169,14 +203,14 @@ projectVersionDescription_kmsKeyId = Lens.lens (\ProjectVersionDescription' {kms
 projectVersionDescription_manifestSummary :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe GroundTruthManifest)
 projectVersionDescription_manifestSummary = Lens.lens (\ProjectVersionDescription' {manifestSummary} -> manifestSummary) (\s@ProjectVersionDescription' {} a -> s {manifestSummary = a} :: ProjectVersionDescription)
 
--- | The maximum number of inference units Amazon Rekognition Custom Labels
--- uses to auto-scale the model. For more information, see
--- StartProjectVersion.
+-- | The maximum number of inference units Amazon Rekognition uses to
+-- auto-scale the model. Applies only to Custom Labels projects. For more
+-- information, see StartProjectVersion.
 projectVersionDescription_maxInferenceUnits :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.Natural)
 projectVersionDescription_maxInferenceUnits = Lens.lens (\ProjectVersionDescription' {maxInferenceUnits} -> maxInferenceUnits) (\s@ProjectVersionDescription' {} a -> s {maxInferenceUnits = a} :: ProjectVersionDescription)
 
--- | The minimum number of inference units used by the model. For more
--- information, see StartProjectVersion.
+-- | The minimum number of inference units used by the model. Applies only to
+-- Custom Labels projects. For more information, see StartProjectVersion.
 projectVersionDescription_minInferenceUnits :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.Natural)
 projectVersionDescription_minInferenceUnits = Lens.lens (\ProjectVersionDescription' {minInferenceUnits} -> minInferenceUnits) (\s@ProjectVersionDescription' {} a -> s {minInferenceUnits = a} :: ProjectVersionDescription)
 
@@ -184,7 +218,7 @@ projectVersionDescription_minInferenceUnits = Lens.lens (\ProjectVersionDescript
 projectVersionDescription_outputConfig :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe OutputConfig)
 projectVersionDescription_outputConfig = Lens.lens (\ProjectVersionDescription' {outputConfig} -> outputConfig) (\s@ProjectVersionDescription' {} a -> s {outputConfig = a} :: ProjectVersionDescription)
 
--- | The Amazon Resource Name (ARN) of the model version.
+-- | The Amazon Resource Name (ARN) of the project version.
 projectVersionDescription_projectVersionArn :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.Text)
 projectVersionDescription_projectVersionArn = Lens.lens (\ProjectVersionDescription' {projectVersionArn} -> projectVersionArn) (\s@ProjectVersionDescription' {} a -> s {projectVersionArn = a} :: ProjectVersionDescription)
 
@@ -213,15 +247,22 @@ projectVersionDescription_trainingDataResult = Lens.lens (\ProjectVersionDescrip
 projectVersionDescription_trainingEndTimestamp :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.UTCTime)
 projectVersionDescription_trainingEndTimestamp = Lens.lens (\ProjectVersionDescription' {trainingEndTimestamp} -> trainingEndTimestamp) (\s@ProjectVersionDescription' {} a -> s {trainingEndTimestamp = a} :: ProjectVersionDescription) Prelude.. Lens.mapping Data._Time
 
+-- | A user-provided description of the project version.
+projectVersionDescription_versionDescription :: Lens.Lens' ProjectVersionDescription (Prelude.Maybe Prelude.Text)
+projectVersionDescription_versionDescription = Lens.lens (\ProjectVersionDescription' {versionDescription} -> versionDescription) (\s@ProjectVersionDescription' {} a -> s {versionDescription = a} :: ProjectVersionDescription)
+
 instance Data.FromJSON ProjectVersionDescription where
   parseJSON =
     Data.withObject
       "ProjectVersionDescription"
       ( \x ->
           ProjectVersionDescription'
-            Prelude.<$> (x Data..:? "BillableTrainingTimeInSeconds")
+            Prelude.<$> (x Data..:? "BaseModelVersion")
+            Prelude.<*> (x Data..:? "BillableTrainingTimeInSeconds")
             Prelude.<*> (x Data..:? "CreationTimestamp")
             Prelude.<*> (x Data..:? "EvaluationResult")
+            Prelude.<*> (x Data..:? "Feature")
+            Prelude.<*> (x Data..:? "FeatureConfig")
             Prelude.<*> (x Data..:? "KmsKeyId")
             Prelude.<*> (x Data..:? "ManifestSummary")
             Prelude.<*> (x Data..:? "MaxInferenceUnits")
@@ -234,14 +275,18 @@ instance Data.FromJSON ProjectVersionDescription where
             Prelude.<*> (x Data..:? "TestingDataResult")
             Prelude.<*> (x Data..:? "TrainingDataResult")
             Prelude.<*> (x Data..:? "TrainingEndTimestamp")
+            Prelude.<*> (x Data..:? "VersionDescription")
       )
 
 instance Prelude.Hashable ProjectVersionDescription where
   hashWithSalt _salt ProjectVersionDescription' {..} =
     _salt
+      `Prelude.hashWithSalt` baseModelVersion
       `Prelude.hashWithSalt` billableTrainingTimeInSeconds
       `Prelude.hashWithSalt` creationTimestamp
       `Prelude.hashWithSalt` evaluationResult
+      `Prelude.hashWithSalt` feature
+      `Prelude.hashWithSalt` featureConfig
       `Prelude.hashWithSalt` kmsKeyId
       `Prelude.hashWithSalt` manifestSummary
       `Prelude.hashWithSalt` maxInferenceUnits
@@ -254,21 +299,26 @@ instance Prelude.Hashable ProjectVersionDescription where
       `Prelude.hashWithSalt` testingDataResult
       `Prelude.hashWithSalt` trainingDataResult
       `Prelude.hashWithSalt` trainingEndTimestamp
+      `Prelude.hashWithSalt` versionDescription
 
 instance Prelude.NFData ProjectVersionDescription where
   rnf ProjectVersionDescription' {..} =
-    Prelude.rnf billableTrainingTimeInSeconds `Prelude.seq`
-      Prelude.rnf creationTimestamp `Prelude.seq`
-        Prelude.rnf evaluationResult `Prelude.seq`
-          Prelude.rnf kmsKeyId `Prelude.seq`
-            Prelude.rnf manifestSummary `Prelude.seq`
-              Prelude.rnf maxInferenceUnits `Prelude.seq`
-                Prelude.rnf minInferenceUnits `Prelude.seq`
-                  Prelude.rnf outputConfig `Prelude.seq`
-                    Prelude.rnf projectVersionArn `Prelude.seq`
-                      Prelude.rnf sourceProjectVersionArn `Prelude.seq`
-                        Prelude.rnf status `Prelude.seq`
-                          Prelude.rnf statusMessage `Prelude.seq`
-                            Prelude.rnf testingDataResult `Prelude.seq`
-                              Prelude.rnf trainingDataResult `Prelude.seq`
-                                Prelude.rnf trainingEndTimestamp
+    Prelude.rnf baseModelVersion
+      `Prelude.seq` Prelude.rnf billableTrainingTimeInSeconds
+      `Prelude.seq` Prelude.rnf creationTimestamp
+      `Prelude.seq` Prelude.rnf evaluationResult
+      `Prelude.seq` Prelude.rnf feature
+      `Prelude.seq` Prelude.rnf featureConfig
+      `Prelude.seq` Prelude.rnf kmsKeyId
+      `Prelude.seq` Prelude.rnf manifestSummary
+      `Prelude.seq` Prelude.rnf maxInferenceUnits
+      `Prelude.seq` Prelude.rnf minInferenceUnits
+      `Prelude.seq` Prelude.rnf outputConfig
+      `Prelude.seq` Prelude.rnf projectVersionArn
+      `Prelude.seq` Prelude.rnf sourceProjectVersionArn
+      `Prelude.seq` Prelude.rnf status
+      `Prelude.seq` Prelude.rnf statusMessage
+      `Prelude.seq` Prelude.rnf testingDataResult
+      `Prelude.seq` Prelude.rnf trainingDataResult
+      `Prelude.seq` Prelude.rnf trainingEndTimestamp
+      `Prelude.seq` Prelude.rnf versionDescription

@@ -24,6 +24,8 @@ module Amazonka.Rekognition.Types.ProjectVersionStatus
         ProjectVersionStatus_COPYING_FAILED,
         ProjectVersionStatus_COPYING_IN_PROGRESS,
         ProjectVersionStatus_DELETING,
+        ProjectVersionStatus_DEPRECATED,
+        ProjectVersionStatus_EXPIRED,
         ProjectVersionStatus_FAILED,
         ProjectVersionStatus_RUNNING,
         ProjectVersionStatus_STARTING,
@@ -80,6 +82,12 @@ pattern ProjectVersionStatus_COPYING_IN_PROGRESS = ProjectVersionStatus' "COPYIN
 pattern ProjectVersionStatus_DELETING :: ProjectVersionStatus
 pattern ProjectVersionStatus_DELETING = ProjectVersionStatus' "DELETING"
 
+pattern ProjectVersionStatus_DEPRECATED :: ProjectVersionStatus
+pattern ProjectVersionStatus_DEPRECATED = ProjectVersionStatus' "DEPRECATED"
+
+pattern ProjectVersionStatus_EXPIRED :: ProjectVersionStatus
+pattern ProjectVersionStatus_EXPIRED = ProjectVersionStatus' "EXPIRED"
+
 pattern ProjectVersionStatus_FAILED :: ProjectVersionStatus
 pattern ProjectVersionStatus_FAILED = ProjectVersionStatus' "FAILED"
 
@@ -109,6 +117,8 @@ pattern ProjectVersionStatus_TRAINING_IN_PROGRESS = ProjectVersionStatus' "TRAIN
   ProjectVersionStatus_COPYING_FAILED,
   ProjectVersionStatus_COPYING_IN_PROGRESS,
   ProjectVersionStatus_DELETING,
+  ProjectVersionStatus_DEPRECATED,
+  ProjectVersionStatus_EXPIRED,
   ProjectVersionStatus_FAILED,
   ProjectVersionStatus_RUNNING,
   ProjectVersionStatus_STARTING,

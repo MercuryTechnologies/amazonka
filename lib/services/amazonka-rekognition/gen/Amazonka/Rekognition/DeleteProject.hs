@@ -20,9 +20,9 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
--- Deletes an Amazon Rekognition Custom Labels project. To delete a project
--- you must first delete all models associated with the project. To delete
--- a model, see DeleteProjectVersion.
+-- Deletes a Amazon Rekognition project. To delete a project you must first
+-- delete all models or adapters associated with the project. To delete a
+-- model or adapter, see DeleteProjectVersion.
 --
 -- @DeleteProject@ is an asynchronous operation. To check if the project is
 -- deleted, call DescribeProjects. The project is deleted when the project
@@ -174,5 +174,5 @@ deleteProjectResponse_httpStatus = Lens.lens (\DeleteProjectResponse' {httpStatu
 
 instance Prelude.NFData DeleteProjectResponse where
   rnf DeleteProjectResponse' {..} =
-    Prelude.rnf status `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf status
+      `Prelude.seq` Prelude.rnf httpStatus
