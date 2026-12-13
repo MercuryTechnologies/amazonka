@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Detects custom labels in a supplied image by using an Amazon Rekognition
 -- Custom Labels model.
 --
@@ -106,7 +108,10 @@ data DetectCustomLabels = DetectCustomLabels'
     -- @MinConfidence@, @DetectCustomLabels@ returns labels based on the
     -- assumed threshold of each label.
     minConfidence :: Prelude.Maybe Prelude.Double,
-    -- | The ARN of the model version that you want to use.
+    -- | The ARN of the model version that you want to use. Only models
+    -- associated with Custom Labels projects accepted by the operation. If a
+    -- provided ARN refers to a model version associated with a project for a
+    -- different feature type, then an InvalidParameterException is returned.
     projectVersionArn :: Prelude.Text,
     image :: Image
   }
@@ -132,7 +137,10 @@ data DetectCustomLabels = DetectCustomLabels'
 -- @MinConfidence@, @DetectCustomLabels@ returns labels based on the
 -- assumed threshold of each label.
 --
--- 'projectVersionArn', 'detectCustomLabels_projectVersionArn' - The ARN of the model version that you want to use.
+-- 'projectVersionArn', 'detectCustomLabels_projectVersionArn' - The ARN of the model version that you want to use. Only models
+-- associated with Custom Labels projects accepted by the operation. If a
+-- provided ARN refers to a model version associated with a project for a
+-- different feature type, then an InvalidParameterException is returned.
 --
 -- 'image', 'detectCustomLabels_image' - Undocumented member.
 newDetectCustomLabels ::
@@ -165,7 +173,10 @@ detectCustomLabels_maxResults = Lens.lens (\DetectCustomLabels' {maxResults} -> 
 detectCustomLabels_minConfidence :: Lens.Lens' DetectCustomLabels (Prelude.Maybe Prelude.Double)
 detectCustomLabels_minConfidence = Lens.lens (\DetectCustomLabels' {minConfidence} -> minConfidence) (\s@DetectCustomLabels' {} a -> s {minConfidence = a} :: DetectCustomLabels)
 
--- | The ARN of the model version that you want to use.
+-- | The ARN of the model version that you want to use. Only models
+-- associated with Custom Labels projects accepted by the operation. If a
+-- provided ARN refers to a model version associated with a project for a
+-- different feature type, then an InvalidParameterException is returned.
 detectCustomLabels_projectVersionArn :: Lens.Lens' DetectCustomLabels Prelude.Text
 detectCustomLabels_projectVersionArn = Lens.lens (\DetectCustomLabels' {projectVersionArn} -> projectVersionArn) (\s@DetectCustomLabels' {} a -> s {projectVersionArn = a} :: DetectCustomLabels)
 
@@ -197,10 +208,10 @@ instance Prelude.Hashable DetectCustomLabels where
 
 instance Prelude.NFData DetectCustomLabels where
   rnf DetectCustomLabels' {..} =
-    Prelude.rnf maxResults `Prelude.seq`
-      Prelude.rnf minConfidence `Prelude.seq`
-        Prelude.rnf projectVersionArn `Prelude.seq`
-          Prelude.rnf image
+    Prelude.rnf maxResults
+      `Prelude.seq` Prelude.rnf minConfidence
+      `Prelude.seq` Prelude.rnf projectVersionArn
+      `Prelude.seq` Prelude.rnf image
 
 instance Data.ToHeaders DetectCustomLabels where
   toHeaders =
@@ -276,5 +287,5 @@ detectCustomLabelsResponse_httpStatus = Lens.lens (\DetectCustomLabelsResponse' 
 
 instance Prelude.NFData DetectCustomLabelsResponse where
   rnf DetectCustomLabelsResponse' {..} =
-    Prelude.rnf customLabels `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf customLabels
+      `Prelude.seq` Prelude.rnf httpStatus

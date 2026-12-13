@@ -20,12 +20,14 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
--- Deletes an Amazon Rekognition Custom Labels model.
+-- Deletes a Rekognition project model or project version, like a Amazon
+-- Rekognition Custom Labels model or a custom adapter.
 --
--- You can\'t delete a model if it is running or if it is training. To
--- check the status of a model, use the @Status@ field returned from
--- DescribeProjectVersions. To stop a running model call
--- StopProjectVersion. If the model is training, wait until it finishes.
+-- You can\'t delete a project version if it is running or if it is
+-- training. To check the status of a project version, use the Status field
+-- returned from DescribeProjectVersions. To stop a project version call
+-- StopProjectVersion. If the project version is training, wait until it
+-- finishes.
 --
 -- This operation requires permissions to perform the
 -- @rekognition:DeleteProjectVersion@ action.
@@ -57,7 +59,7 @@ import qualified Amazonka.Response as Response
 
 -- | /See:/ 'newDeleteProjectVersion' smart constructor.
 data DeleteProjectVersion = DeleteProjectVersion'
-  { -- | The Amazon Resource Name (ARN) of the model version that you want to
+  { -- | The Amazon Resource Name (ARN) of the project version that you want to
     -- delete.
     projectVersionArn :: Prelude.Text
   }
@@ -71,7 +73,7 @@ data DeleteProjectVersion = DeleteProjectVersion'
 -- The following record fields are available, with the corresponding lenses provided
 -- for backwards compatibility:
 --
--- 'projectVersionArn', 'deleteProjectVersion_projectVersionArn' - The Amazon Resource Name (ARN) of the model version that you want to
+-- 'projectVersionArn', 'deleteProjectVersion_projectVersionArn' - The Amazon Resource Name (ARN) of the project version that you want to
 -- delete.
 newDeleteProjectVersion ::
   -- | 'projectVersionArn'
@@ -83,7 +85,7 @@ newDeleteProjectVersion pProjectVersionArn_ =
         pProjectVersionArn_
     }
 
--- | The Amazon Resource Name (ARN) of the model version that you want to
+-- | The Amazon Resource Name (ARN) of the project version that you want to
 -- delete.
 deleteProjectVersion_projectVersionArn :: Lens.Lens' DeleteProjectVersion Prelude.Text
 deleteProjectVersion_projectVersionArn = Lens.lens (\DeleteProjectVersion' {projectVersionArn} -> projectVersionArn) (\s@DeleteProjectVersion' {} a -> s {projectVersionArn = a} :: DeleteProjectVersion)
@@ -181,5 +183,5 @@ deleteProjectVersionResponse_httpStatus = Lens.lens (\DeleteProjectVersionRespon
 
 instance Prelude.NFData DeleteProjectVersionResponse where
   rnf DeleteProjectVersionResponse' {..} =
-    Prelude.rnf status `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf status
+      `Prelude.seq` Prelude.rnf httpStatus

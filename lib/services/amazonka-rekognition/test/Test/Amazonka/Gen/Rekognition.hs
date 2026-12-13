@@ -27,7 +27,10 @@ import Test.Tasty
 -- fixtures :: TestTree
 -- fixtures =
 --     [ testGroup "request"
---         [ requestCompareFaces $
+--         [ requestAssociateFaces $
+--             newAssociateFaces
+--
+--         , requestCompareFaces $
 --             newCompareFaces
 --
 --         , requestCopyProjectVersion $
@@ -39,6 +42,9 @@ import Test.Tasty
 --         , requestCreateDataset $
 --             newCreateDataset
 --
+--         , requestCreateFaceLivenessSession $
+--             newCreateFaceLivenessSession
+--
 --         , requestCreateProject $
 --             newCreateProject
 --
@@ -47,6 +53,9 @@ import Test.Tasty
 --
 --         , requestCreateStreamProcessor $
 --             newCreateStreamProcessor
+--
+--         , requestCreateUser $
+--             newCreateUser
 --
 --         , requestDeleteCollection $
 --             newDeleteCollection
@@ -68,6 +77,9 @@ import Test.Tasty
 --
 --         , requestDeleteStreamProcessor $
 --             newDeleteStreamProcessor
+--
+--         , requestDeleteUser $
+--             newDeleteUser
 --
 --         , requestDescribeCollection $
 --             newDescribeCollection
@@ -102,6 +114,9 @@ import Test.Tasty
 --         , requestDetectText $
 --             newDetectText
 --
+--         , requestDisassociateFaces $
+--             newDisassociateFaces
+--
 --         , requestDistributeDatasetEntries $
 --             newDistributeDatasetEntries
 --
@@ -117,11 +132,17 @@ import Test.Tasty
 --         , requestGetFaceDetection $
 --             newGetFaceDetection
 --
+--         , requestGetFaceLivenessSessionResults $
+--             newGetFaceLivenessSessionResults
+--
 --         , requestGetFaceSearch $
 --             newGetFaceSearch
 --
 --         , requestGetLabelDetection $
 --             newGetLabelDetection
+--
+--         , requestGetMediaAnalysisJob $
+--             newGetMediaAnalysisJob
 --
 --         , requestGetPersonTracking $
 --             newGetPersonTracking
@@ -147,6 +168,9 @@ import Test.Tasty
 --         , requestListFaces $
 --             newListFaces
 --
+--         , requestListMediaAnalysisJobs $
+--             newListMediaAnalysisJobs
+--
 --         , requestListProjectPolicies $
 --             newListProjectPolicies
 --
@@ -155,6 +179,9 @@ import Test.Tasty
 --
 --         , requestListTagsForResource $
 --             newListTagsForResource
+--
+--         , requestListUsers $
+--             newListUsers
 --
 --         , requestPutProjectPolicy $
 --             newPutProjectPolicy
@@ -167,6 +194,12 @@ import Test.Tasty
 --
 --         , requestSearchFacesByImage $
 --             newSearchFacesByImage
+--
+--         , requestSearchUsers $
+--             newSearchUsers
+--
+--         , requestSearchUsersByImage $
+--             newSearchUsersByImage
 --
 --         , requestStartCelebrityRecognition $
 --             newStartCelebrityRecognition
@@ -182,6 +215,9 @@ import Test.Tasty
 --
 --         , requestStartLabelDetection $
 --             newStartLabelDetection
+--
+--         , requestStartMediaAnalysisJob $
+--             newStartMediaAnalysisJob
 --
 --         , requestStartPersonTracking $
 --             newStartPersonTracking
@@ -219,7 +255,10 @@ import Test.Tasty
 --           ]
 
 --     , testGroup "response"
---         [ responseCompareFaces $
+--         [ responseAssociateFaces $
+--             newAssociateFacesResponse
+--
+--         , responseCompareFaces $
 --             newCompareFacesResponse
 --
 --         , responseCopyProjectVersion $
@@ -231,6 +270,9 @@ import Test.Tasty
 --         , responseCreateDataset $
 --             newCreateDatasetResponse
 --
+--         , responseCreateFaceLivenessSession $
+--             newCreateFaceLivenessSessionResponse
+--
 --         , responseCreateProject $
 --             newCreateProjectResponse
 --
@@ -239,6 +281,9 @@ import Test.Tasty
 --
 --         , responseCreateStreamProcessor $
 --             newCreateStreamProcessorResponse
+--
+--         , responseCreateUser $
+--             newCreateUserResponse
 --
 --         , responseDeleteCollection $
 --             newDeleteCollectionResponse
@@ -260,6 +305,9 @@ import Test.Tasty
 --
 --         , responseDeleteStreamProcessor $
 --             newDeleteStreamProcessorResponse
+--
+--         , responseDeleteUser $
+--             newDeleteUserResponse
 --
 --         , responseDescribeCollection $
 --             newDescribeCollectionResponse
@@ -294,6 +342,9 @@ import Test.Tasty
 --         , responseDetectText $
 --             newDetectTextResponse
 --
+--         , responseDisassociateFaces $
+--             newDisassociateFacesResponse
+--
 --         , responseDistributeDatasetEntries $
 --             newDistributeDatasetEntriesResponse
 --
@@ -309,11 +360,17 @@ import Test.Tasty
 --         , responseGetFaceDetection $
 --             newGetFaceDetectionResponse
 --
+--         , responseGetFaceLivenessSessionResults $
+--             newGetFaceLivenessSessionResultsResponse
+--
 --         , responseGetFaceSearch $
 --             newGetFaceSearchResponse
 --
 --         , responseGetLabelDetection $
 --             newGetLabelDetectionResponse
+--
+--         , responseGetMediaAnalysisJob $
+--             newGetMediaAnalysisJobResponse
 --
 --         , responseGetPersonTracking $
 --             newGetPersonTrackingResponse
@@ -339,6 +396,9 @@ import Test.Tasty
 --         , responseListFaces $
 --             newListFacesResponse
 --
+--         , responseListMediaAnalysisJobs $
+--             newListMediaAnalysisJobsResponse
+--
 --         , responseListProjectPolicies $
 --             newListProjectPoliciesResponse
 --
@@ -347,6 +407,9 @@ import Test.Tasty
 --
 --         , responseListTagsForResource $
 --             newListTagsForResourceResponse
+--
+--         , responseListUsers $
+--             newListUsersResponse
 --
 --         , responsePutProjectPolicy $
 --             newPutProjectPolicyResponse
@@ -359,6 +422,12 @@ import Test.Tasty
 --
 --         , responseSearchFacesByImage $
 --             newSearchFacesByImageResponse
+--
+--         , responseSearchUsers $
+--             newSearchUsersResponse
+--
+--         , responseSearchUsersByImage $
+--             newSearchUsersByImageResponse
 --
 --         , responseStartCelebrityRecognition $
 --             newStartCelebrityRecognitionResponse
@@ -374,6 +443,9 @@ import Test.Tasty
 --
 --         , responseStartLabelDetection $
 --             newStartLabelDetectionResponse
+--
+--         , responseStartMediaAnalysisJob $
+--             newStartMediaAnalysisJobResponse
 --
 --         , responseStartPersonTracking $
 --             newStartPersonTrackingResponse
@@ -413,6 +485,12 @@ import Test.Tasty
 
 -- Requests
 
+requestAssociateFaces :: AssociateFaces -> TestTree
+requestAssociateFaces =
+  req
+    "AssociateFaces"
+    "fixture/AssociateFaces.yaml"
+
 requestCompareFaces :: CompareFaces -> TestTree
 requestCompareFaces =
   req
@@ -437,6 +515,12 @@ requestCreateDataset =
     "CreateDataset"
     "fixture/CreateDataset.yaml"
 
+requestCreateFaceLivenessSession :: CreateFaceLivenessSession -> TestTree
+requestCreateFaceLivenessSession =
+  req
+    "CreateFaceLivenessSession"
+    "fixture/CreateFaceLivenessSession.yaml"
+
 requestCreateProject :: CreateProject -> TestTree
 requestCreateProject =
   req
@@ -454,6 +538,12 @@ requestCreateStreamProcessor =
   req
     "CreateStreamProcessor"
     "fixture/CreateStreamProcessor.yaml"
+
+requestCreateUser :: CreateUser -> TestTree
+requestCreateUser =
+  req
+    "CreateUser"
+    "fixture/CreateUser.yaml"
 
 requestDeleteCollection :: DeleteCollection -> TestTree
 requestDeleteCollection =
@@ -496,6 +586,12 @@ requestDeleteStreamProcessor =
   req
     "DeleteStreamProcessor"
     "fixture/DeleteStreamProcessor.yaml"
+
+requestDeleteUser :: DeleteUser -> TestTree
+requestDeleteUser =
+  req
+    "DeleteUser"
+    "fixture/DeleteUser.yaml"
 
 requestDescribeCollection :: DescribeCollection -> TestTree
 requestDescribeCollection =
@@ -563,6 +659,12 @@ requestDetectText =
     "DetectText"
     "fixture/DetectText.yaml"
 
+requestDisassociateFaces :: DisassociateFaces -> TestTree
+requestDisassociateFaces =
+  req
+    "DisassociateFaces"
+    "fixture/DisassociateFaces.yaml"
+
 requestDistributeDatasetEntries :: DistributeDatasetEntries -> TestTree
 requestDistributeDatasetEntries =
   req
@@ -593,6 +695,12 @@ requestGetFaceDetection =
     "GetFaceDetection"
     "fixture/GetFaceDetection.yaml"
 
+requestGetFaceLivenessSessionResults :: GetFaceLivenessSessionResults -> TestTree
+requestGetFaceLivenessSessionResults =
+  req
+    "GetFaceLivenessSessionResults"
+    "fixture/GetFaceLivenessSessionResults.yaml"
+
 requestGetFaceSearch :: GetFaceSearch -> TestTree
 requestGetFaceSearch =
   req
@@ -604,6 +712,12 @@ requestGetLabelDetection =
   req
     "GetLabelDetection"
     "fixture/GetLabelDetection.yaml"
+
+requestGetMediaAnalysisJob :: GetMediaAnalysisJob -> TestTree
+requestGetMediaAnalysisJob =
+  req
+    "GetMediaAnalysisJob"
+    "fixture/GetMediaAnalysisJob.yaml"
 
 requestGetPersonTracking :: GetPersonTracking -> TestTree
 requestGetPersonTracking =
@@ -653,6 +767,12 @@ requestListFaces =
     "ListFaces"
     "fixture/ListFaces.yaml"
 
+requestListMediaAnalysisJobs :: ListMediaAnalysisJobs -> TestTree
+requestListMediaAnalysisJobs =
+  req
+    "ListMediaAnalysisJobs"
+    "fixture/ListMediaAnalysisJobs.yaml"
+
 requestListProjectPolicies :: ListProjectPolicies -> TestTree
 requestListProjectPolicies =
   req
@@ -670,6 +790,12 @@ requestListTagsForResource =
   req
     "ListTagsForResource"
     "fixture/ListTagsForResource.yaml"
+
+requestListUsers :: ListUsers -> TestTree
+requestListUsers =
+  req
+    "ListUsers"
+    "fixture/ListUsers.yaml"
 
 requestPutProjectPolicy :: PutProjectPolicy -> TestTree
 requestPutProjectPolicy =
@@ -694,6 +820,18 @@ requestSearchFacesByImage =
   req
     "SearchFacesByImage"
     "fixture/SearchFacesByImage.yaml"
+
+requestSearchUsers :: SearchUsers -> TestTree
+requestSearchUsers =
+  req
+    "SearchUsers"
+    "fixture/SearchUsers.yaml"
+
+requestSearchUsersByImage :: SearchUsersByImage -> TestTree
+requestSearchUsersByImage =
+  req
+    "SearchUsersByImage"
+    "fixture/SearchUsersByImage.yaml"
 
 requestStartCelebrityRecognition :: StartCelebrityRecognition -> TestTree
 requestStartCelebrityRecognition =
@@ -724,6 +862,12 @@ requestStartLabelDetection =
   req
     "StartLabelDetection"
     "fixture/StartLabelDetection.yaml"
+
+requestStartMediaAnalysisJob :: StartMediaAnalysisJob -> TestTree
+requestStartMediaAnalysisJob =
+  req
+    "StartMediaAnalysisJob"
+    "fixture/StartMediaAnalysisJob.yaml"
 
 requestStartPersonTracking :: StartPersonTracking -> TestTree
 requestStartPersonTracking =
@@ -793,6 +937,14 @@ requestUpdateStreamProcessor =
 
 -- Responses
 
+responseAssociateFaces :: AssociateFacesResponse -> TestTree
+responseAssociateFaces =
+  res
+    "AssociateFacesResponse"
+    "fixture/AssociateFacesResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy AssociateFaces)
+
 responseCompareFaces :: CompareFacesResponse -> TestTree
 responseCompareFaces =
   res
@@ -825,6 +977,14 @@ responseCreateDataset =
     defaultService
     (Proxy.Proxy :: Proxy.Proxy CreateDataset)
 
+responseCreateFaceLivenessSession :: CreateFaceLivenessSessionResponse -> TestTree
+responseCreateFaceLivenessSession =
+  res
+    "CreateFaceLivenessSessionResponse"
+    "fixture/CreateFaceLivenessSessionResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy CreateFaceLivenessSession)
+
 responseCreateProject :: CreateProjectResponse -> TestTree
 responseCreateProject =
   res
@@ -848,6 +1008,14 @@ responseCreateStreamProcessor =
     "fixture/CreateStreamProcessorResponse.proto"
     defaultService
     (Proxy.Proxy :: Proxy.Proxy CreateStreamProcessor)
+
+responseCreateUser :: CreateUserResponse -> TestTree
+responseCreateUser =
+  res
+    "CreateUserResponse"
+    "fixture/CreateUserResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy CreateUser)
 
 responseDeleteCollection :: DeleteCollectionResponse -> TestTree
 responseDeleteCollection =
@@ -904,6 +1072,14 @@ responseDeleteStreamProcessor =
     "fixture/DeleteStreamProcessorResponse.proto"
     defaultService
     (Proxy.Proxy :: Proxy.Proxy DeleteStreamProcessor)
+
+responseDeleteUser :: DeleteUserResponse -> TestTree
+responseDeleteUser =
+  res
+    "DeleteUserResponse"
+    "fixture/DeleteUserResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy DeleteUser)
 
 responseDescribeCollection :: DescribeCollectionResponse -> TestTree
 responseDescribeCollection =
@@ -993,6 +1169,14 @@ responseDetectText =
     defaultService
     (Proxy.Proxy :: Proxy.Proxy DetectText)
 
+responseDisassociateFaces :: DisassociateFacesResponse -> TestTree
+responseDisassociateFaces =
+  res
+    "DisassociateFacesResponse"
+    "fixture/DisassociateFacesResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy DisassociateFaces)
+
 responseDistributeDatasetEntries :: DistributeDatasetEntriesResponse -> TestTree
 responseDistributeDatasetEntries =
   res
@@ -1033,6 +1217,14 @@ responseGetFaceDetection =
     defaultService
     (Proxy.Proxy :: Proxy.Proxy GetFaceDetection)
 
+responseGetFaceLivenessSessionResults :: GetFaceLivenessSessionResultsResponse -> TestTree
+responseGetFaceLivenessSessionResults =
+  res
+    "GetFaceLivenessSessionResultsResponse"
+    "fixture/GetFaceLivenessSessionResultsResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy GetFaceLivenessSessionResults)
+
 responseGetFaceSearch :: GetFaceSearchResponse -> TestTree
 responseGetFaceSearch =
   res
@@ -1048,6 +1240,14 @@ responseGetLabelDetection =
     "fixture/GetLabelDetectionResponse.proto"
     defaultService
     (Proxy.Proxy :: Proxy.Proxy GetLabelDetection)
+
+responseGetMediaAnalysisJob :: GetMediaAnalysisJobResponse -> TestTree
+responseGetMediaAnalysisJob =
+  res
+    "GetMediaAnalysisJobResponse"
+    "fixture/GetMediaAnalysisJobResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy GetMediaAnalysisJob)
 
 responseGetPersonTracking :: GetPersonTrackingResponse -> TestTree
 responseGetPersonTracking =
@@ -1113,6 +1313,14 @@ responseListFaces =
     defaultService
     (Proxy.Proxy :: Proxy.Proxy ListFaces)
 
+responseListMediaAnalysisJobs :: ListMediaAnalysisJobsResponse -> TestTree
+responseListMediaAnalysisJobs =
+  res
+    "ListMediaAnalysisJobsResponse"
+    "fixture/ListMediaAnalysisJobsResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy ListMediaAnalysisJobs)
+
 responseListProjectPolicies :: ListProjectPoliciesResponse -> TestTree
 responseListProjectPolicies =
   res
@@ -1136,6 +1344,14 @@ responseListTagsForResource =
     "fixture/ListTagsForResourceResponse.proto"
     defaultService
     (Proxy.Proxy :: Proxy.Proxy ListTagsForResource)
+
+responseListUsers :: ListUsersResponse -> TestTree
+responseListUsers =
+  res
+    "ListUsersResponse"
+    "fixture/ListUsersResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy ListUsers)
 
 responsePutProjectPolicy :: PutProjectPolicyResponse -> TestTree
 responsePutProjectPolicy =
@@ -1168,6 +1384,22 @@ responseSearchFacesByImage =
     "fixture/SearchFacesByImageResponse.proto"
     defaultService
     (Proxy.Proxy :: Proxy.Proxy SearchFacesByImage)
+
+responseSearchUsers :: SearchUsersResponse -> TestTree
+responseSearchUsers =
+  res
+    "SearchUsersResponse"
+    "fixture/SearchUsersResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy SearchUsers)
+
+responseSearchUsersByImage :: SearchUsersByImageResponse -> TestTree
+responseSearchUsersByImage =
+  res
+    "SearchUsersByImageResponse"
+    "fixture/SearchUsersByImageResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy SearchUsersByImage)
 
 responseStartCelebrityRecognition :: StartCelebrityRecognitionResponse -> TestTree
 responseStartCelebrityRecognition =
@@ -1208,6 +1440,14 @@ responseStartLabelDetection =
     "fixture/StartLabelDetectionResponse.proto"
     defaultService
     (Proxy.Proxy :: Proxy.Proxy StartLabelDetection)
+
+responseStartMediaAnalysisJob :: StartMediaAnalysisJobResponse -> TestTree
+responseStartMediaAnalysisJob =
+  res
+    "StartMediaAnalysisJobResponse"
+    "fixture/StartMediaAnalysisJobResponse.proto"
+    defaultService
+    (Proxy.Proxy :: Proxy.Proxy StartMediaAnalysisJob)
 
 responseStartPersonTracking :: StartPersonTrackingResponse -> TestTree
 responseStartPersonTracking =

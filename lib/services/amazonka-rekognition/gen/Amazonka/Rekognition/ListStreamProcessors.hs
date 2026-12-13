@@ -20,6 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- Service availability notice: Streaming Video and Bulk Image Analysis is
+-- no longer available to new customers. For more information, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html Rekognition feature availability changes>.
+--
+-- __This change does not impact the availability of other Amazon
+-- Rekognition features.__
+--
 -- Gets a list of stream processors that you have created with
 -- CreateStreamProcessor.
 --
@@ -115,12 +122,12 @@ instance Core.AWSPager ListStreamProcessors where
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
-        Prelude.Just Prelude.$
-          rq
-            Prelude.& listStreamProcessors_nextToken
-              Lens..~ rs
-              Lens.^? listStreamProcessorsResponse_nextToken
-              Prelude.. Lens._Just
+        Prelude.Just
+          Prelude.$ rq
+          Prelude.& listStreamProcessors_nextToken
+          Lens..~ rs
+          Lens.^? listStreamProcessorsResponse_nextToken
+          Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamProcessors where
   type
@@ -148,8 +155,8 @@ instance Prelude.Hashable ListStreamProcessors where
 
 instance Prelude.NFData ListStreamProcessors where
   rnf ListStreamProcessors' {..} =
-    Prelude.rnf maxResults `Prelude.seq`
-      Prelude.rnf nextToken
+    Prelude.rnf maxResults
+      `Prelude.seq` Prelude.rnf nextToken
 
 instance Data.ToHeaders ListStreamProcessors where
   toHeaders =
@@ -237,6 +244,6 @@ listStreamProcessorsResponse_httpStatus = Lens.lens (\ListStreamProcessorsRespon
 
 instance Prelude.NFData ListStreamProcessorsResponse where
   rnf ListStreamProcessorsResponse' {..} =
-    Prelude.rnf nextToken `Prelude.seq`
-      Prelude.rnf streamProcessors `Prelude.seq`
-        Prelude.rnf httpStatus
+    Prelude.rnf nextToken
+      `Prelude.seq` Prelude.rnf streamProcessors
+      `Prelude.seq` Prelude.rnf httpStatus

@@ -43,7 +43,10 @@ data ModerationLabel = ModerationLabel'
     name :: Prelude.Maybe Prelude.Text,
     -- | The name for the parent label. Labels at the top level of the hierarchy
     -- have the parent label @\"\"@.
-    parentName :: Prelude.Maybe Prelude.Text
+    parentName :: Prelude.Maybe Prelude.Text,
+    -- | The level of the moderation label with regard to its taxonomy, from 1 to
+    -- 3.
+    taxonomyLevel :: Prelude.Maybe Prelude.Natural
   }
   deriving (Prelude.Eq, Prelude.Read, Prelude.Show, Prelude.Generic)
 
@@ -66,13 +69,17 @@ data ModerationLabel = ModerationLabel'
 --
 -- 'parentName', 'moderationLabel_parentName' - The name for the parent label. Labels at the top level of the hierarchy
 -- have the parent label @\"\"@.
+--
+-- 'taxonomyLevel', 'moderationLabel_taxonomyLevel' - The level of the moderation label with regard to its taxonomy, from 1 to
+-- 3.
 newModerationLabel ::
   ModerationLabel
 newModerationLabel =
   ModerationLabel'
     { confidence = Prelude.Nothing,
       name = Prelude.Nothing,
-      parentName = Prelude.Nothing
+      parentName = Prelude.Nothing,
+      taxonomyLevel = Prelude.Nothing
     }
 
 -- | Specifies the confidence that Amazon Rekognition has that the label has
@@ -93,6 +100,11 @@ moderationLabel_name = Lens.lens (\ModerationLabel' {name} -> name) (\s@Moderati
 moderationLabel_parentName :: Lens.Lens' ModerationLabel (Prelude.Maybe Prelude.Text)
 moderationLabel_parentName = Lens.lens (\ModerationLabel' {parentName} -> parentName) (\s@ModerationLabel' {} a -> s {parentName = a} :: ModerationLabel)
 
+-- | The level of the moderation label with regard to its taxonomy, from 1 to
+-- 3.
+moderationLabel_taxonomyLevel :: Lens.Lens' ModerationLabel (Prelude.Maybe Prelude.Natural)
+moderationLabel_taxonomyLevel = Lens.lens (\ModerationLabel' {taxonomyLevel} -> taxonomyLevel) (\s@ModerationLabel' {} a -> s {taxonomyLevel = a} :: ModerationLabel)
+
 instance Data.FromJSON ModerationLabel where
   parseJSON =
     Data.withObject
@@ -102,6 +114,7 @@ instance Data.FromJSON ModerationLabel where
             Prelude.<$> (x Data..:? "Confidence")
             Prelude.<*> (x Data..:? "Name")
             Prelude.<*> (x Data..:? "ParentName")
+            Prelude.<*> (x Data..:? "TaxonomyLevel")
       )
 
 instance Prelude.Hashable ModerationLabel where
@@ -110,9 +123,11 @@ instance Prelude.Hashable ModerationLabel where
       `Prelude.hashWithSalt` confidence
       `Prelude.hashWithSalt` name
       `Prelude.hashWithSalt` parentName
+      `Prelude.hashWithSalt` taxonomyLevel
 
 instance Prelude.NFData ModerationLabel where
   rnf ModerationLabel' {..} =
-    Prelude.rnf confidence `Prelude.seq`
-      Prelude.rnf name `Prelude.seq`
-        Prelude.rnf parentName
+    Prelude.rnf confidence
+      `Prelude.seq` Prelude.rnf name
+      `Prelude.seq` Prelude.rnf parentName
+      `Prelude.seq` Prelude.rnf taxonomyLevel

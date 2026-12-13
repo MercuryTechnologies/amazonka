@@ -13,21 +13,29 @@
 --
 -- This is the API Reference for
 -- <https://docs.aws.amazon.com/rekognition/latest/dg/images.html Amazon Rekognition Image>,
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/bulk-analysis.html Amazon Rekognition Bulk Image Analysis>,
 -- <https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/what-is.html Amazon Rekognition Custom Labels>,
 -- <https://docs.aws.amazon.com/rekognition/latest/dg/video.html Amazon Rekognition Stored Video>,
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html Amazon Rekognition Face Liveness>,
 -- <https://docs.aws.amazon.com/rekognition/latest/dg/streaming-video.html Amazon Rekognition Streaming Video>.
 -- It provides descriptions of actions, data types, common parameters, and
 -- common errors.
 --
 -- __Amazon Rekognition Image__
 --
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_AssociateFaces.html AssociateFaces>
+--
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CompareFaces.html CompareFaces>
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateCollection.html CreateCollection>
 --
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateUser.html CreateUser>
+--
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteCollection.html DeleteCollection>
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteFaces.html DeleteFaces>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteUser.html DeleteUser>
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeCollection.html DescribeCollection>
 --
@@ -41,6 +49,8 @@
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectText.html DetectText>
 --
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DisassociateFaces.html DisassociateFaces>
+--
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetCelebrityInfo.html GetCelebrityInfo>
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_IndexFaces.html IndexFaces>
@@ -49,11 +59,25 @@
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListFaces.html ListFaces>
 --
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListFaces.html ListUsers>
+--
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_RecognizeCelebrities.html RecognizeCelebrities>
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFaces.html SearchFaces>
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFacesByImage.html SearchFacesByImage>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchUsers.html SearchUsers>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchUsersByImage.html SearchUsersByImage>
+--
+-- __Amazon Rekognition Bulk Image Analysis__
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetMediaAnalysisJob.html GetMediaAnalysisJob>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListMediaAnalysisJob.html ListMediaAnalysisJob>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartMediaAnalysisJob.html StartMediaAnalysisJob>
 --
 -- __Amazon Rekognition Custom Labels__
 --
@@ -97,7 +121,7 @@
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_UpdateDatasetEntries.html UpdateDatasetEntries>
 --
--- __Amazon Rekognition Video Stored Video__
+-- __Amazon Rekognition Stored Video__
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetCelebrityRecognition.html GetCelebrityRecognition>
 --
@@ -131,7 +155,15 @@
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartTextDetection.html StartTextDetection>
 --
--- __Amazon Rekognition Video Streaming Video__
+-- __Amazon Rekognition Face Liveness__
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html CreateFaceLivenessSession>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceLivenessSessionResults.html GetFaceLivenessSessionResults>
+--
+-- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_rekognitionstreaming_StartFaceLivenessSession.html StartFaceLivenessSession>
+--
+-- __Amazon Rekognition Streaming Video__
 --
 -- -   <https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateStreamProcessor.html CreateStreamProcessor>
 --
@@ -156,6 +188,9 @@ module Amazonka.Rekognition
     -- ** AccessDeniedException
     _AccessDeniedException,
 
+    -- ** ConflictException
+    _ConflictException,
+
     -- ** HumanLoopQuotaExceededException
     _HumanLoopQuotaExceededException,
 
@@ -170,6 +205,9 @@ module Amazonka.Rekognition
 
     -- ** InvalidImageFormatException
     _InvalidImageFormatException,
+
+    -- ** InvalidManifestException
+    _InvalidManifestException,
 
     -- ** InvalidPaginationTokenException
     _InvalidPaginationTokenException,
@@ -207,6 +245,9 @@ module Amazonka.Rekognition
     -- ** ServiceQuotaExceededException
     _ServiceQuotaExceededException,
 
+    -- ** SessionNotFoundException
+    _SessionNotFoundException,
+
     -- ** ThrottlingException
     _ThrottlingException,
 
@@ -224,6 +265,12 @@ module Amazonka.Rekognition
 
     -- * Operations
     -- $operations
+
+    -- ** AssociateFaces
+    AssociateFaces (AssociateFaces'),
+    newAssociateFaces,
+    AssociateFacesResponse (AssociateFacesResponse'),
+    newAssociateFacesResponse,
 
     -- ** CompareFaces
     CompareFaces (CompareFaces'),
@@ -249,6 +296,12 @@ module Amazonka.Rekognition
     CreateDatasetResponse (CreateDatasetResponse'),
     newCreateDatasetResponse,
 
+    -- ** CreateFaceLivenessSession
+    CreateFaceLivenessSession (CreateFaceLivenessSession'),
+    newCreateFaceLivenessSession,
+    CreateFaceLivenessSessionResponse (CreateFaceLivenessSessionResponse'),
+    newCreateFaceLivenessSessionResponse,
+
     -- ** CreateProject
     CreateProject (CreateProject'),
     newCreateProject,
@@ -266,6 +319,12 @@ module Amazonka.Rekognition
     newCreateStreamProcessor,
     CreateStreamProcessorResponse (CreateStreamProcessorResponse'),
     newCreateStreamProcessorResponse,
+
+    -- ** CreateUser
+    CreateUser (CreateUser'),
+    newCreateUser,
+    CreateUserResponse (CreateUserResponse'),
+    newCreateUserResponse,
 
     -- ** DeleteCollection
     DeleteCollection (DeleteCollection'),
@@ -308,6 +367,12 @@ module Amazonka.Rekognition
     newDeleteStreamProcessor,
     DeleteStreamProcessorResponse (DeleteStreamProcessorResponse'),
     newDeleteStreamProcessorResponse,
+
+    -- ** DeleteUser
+    DeleteUser (DeleteUser'),
+    newDeleteUser,
+    DeleteUserResponse (DeleteUserResponse'),
+    newDeleteUserResponse,
 
     -- ** DescribeCollection
     DescribeCollection (DescribeCollection'),
@@ -375,6 +440,12 @@ module Amazonka.Rekognition
     DetectTextResponse (DetectTextResponse'),
     newDetectTextResponse,
 
+    -- ** DisassociateFaces
+    DisassociateFaces (DisassociateFaces'),
+    newDisassociateFaces,
+    DisassociateFacesResponse (DisassociateFacesResponse'),
+    newDisassociateFacesResponse,
+
     -- ** DistributeDatasetEntries
     DistributeDatasetEntries (DistributeDatasetEntries'),
     newDistributeDatasetEntries,
@@ -405,6 +476,12 @@ module Amazonka.Rekognition
     GetFaceDetectionResponse (GetFaceDetectionResponse'),
     newGetFaceDetectionResponse,
 
+    -- ** GetFaceLivenessSessionResults
+    GetFaceLivenessSessionResults (GetFaceLivenessSessionResults'),
+    newGetFaceLivenessSessionResults,
+    GetFaceLivenessSessionResultsResponse (GetFaceLivenessSessionResultsResponse'),
+    newGetFaceLivenessSessionResultsResponse,
+
     -- ** GetFaceSearch
     GetFaceSearch (GetFaceSearch'),
     newGetFaceSearch,
@@ -416,6 +493,12 @@ module Amazonka.Rekognition
     newGetLabelDetection,
     GetLabelDetectionResponse (GetLabelDetectionResponse'),
     newGetLabelDetectionResponse,
+
+    -- ** GetMediaAnalysisJob
+    GetMediaAnalysisJob (GetMediaAnalysisJob'),
+    newGetMediaAnalysisJob,
+    GetMediaAnalysisJobResponse (GetMediaAnalysisJobResponse'),
+    newGetMediaAnalysisJobResponse,
 
     -- ** GetPersonTracking
     GetPersonTracking (GetPersonTracking'),
@@ -465,6 +548,12 @@ module Amazonka.Rekognition
     ListFacesResponse (ListFacesResponse'),
     newListFacesResponse,
 
+    -- ** ListMediaAnalysisJobs
+    ListMediaAnalysisJobs (ListMediaAnalysisJobs'),
+    newListMediaAnalysisJobs,
+    ListMediaAnalysisJobsResponse (ListMediaAnalysisJobsResponse'),
+    newListMediaAnalysisJobsResponse,
+
     -- ** ListProjectPolicies (Paginated)
     ListProjectPolicies (ListProjectPolicies'),
     newListProjectPolicies,
@@ -482,6 +571,12 @@ module Amazonka.Rekognition
     newListTagsForResource,
     ListTagsForResourceResponse (ListTagsForResourceResponse'),
     newListTagsForResourceResponse,
+
+    -- ** ListUsers (Paginated)
+    ListUsers (ListUsers'),
+    newListUsers,
+    ListUsersResponse (ListUsersResponse'),
+    newListUsersResponse,
 
     -- ** PutProjectPolicy
     PutProjectPolicy (PutProjectPolicy'),
@@ -506,6 +601,18 @@ module Amazonka.Rekognition
     newSearchFacesByImage,
     SearchFacesByImageResponse (SearchFacesByImageResponse'),
     newSearchFacesByImageResponse,
+
+    -- ** SearchUsers
+    SearchUsers (SearchUsers'),
+    newSearchUsers,
+    SearchUsersResponse (SearchUsersResponse'),
+    newSearchUsersResponse,
+
+    -- ** SearchUsersByImage
+    SearchUsersByImage (SearchUsersByImage'),
+    newSearchUsersByImage,
+    SearchUsersByImageResponse (SearchUsersByImageResponse'),
+    newSearchUsersByImageResponse,
 
     -- ** StartCelebrityRecognition
     StartCelebrityRecognition (StartCelebrityRecognition'),
@@ -536,6 +643,12 @@ module Amazonka.Rekognition
     newStartLabelDetection,
     StartLabelDetectionResponse (StartLabelDetectionResponse'),
     newStartLabelDetectionResponse,
+
+    -- ** StartMediaAnalysisJob
+    StartMediaAnalysisJob (StartMediaAnalysisJob'),
+    newStartMediaAnalysisJob,
+    StartMediaAnalysisJobResponse (StartMediaAnalysisJobResponse'),
+    newStartMediaAnalysisJobResponse,
 
     -- ** StartPersonTracking
     StartPersonTracking (StartPersonTracking'),
@@ -614,11 +727,20 @@ module Amazonka.Rekognition
     -- ** CelebrityRecognitionSortBy
     CelebrityRecognitionSortBy (..),
 
+    -- ** ChallengeType
+    ChallengeType (..),
+
     -- ** ContentClassifier
     ContentClassifier (..),
 
+    -- ** ContentModerationAggregateBy
+    ContentModerationAggregateBy (..),
+
     -- ** ContentModerationSortBy
     ContentModerationSortBy (..),
+
+    -- ** CustomizationFeature
+    CustomizationFeature (..),
 
     -- ** DatasetStatus
     DatasetStatus (..),
@@ -641,6 +763,9 @@ module Amazonka.Rekognition
     -- ** FaceSearchSortBy
     FaceSearchSortBy (..),
 
+    -- ** FeedbackCode
+    FeedbackCode (..),
+
     -- ** GenderType
     GenderType (..),
 
@@ -659,11 +784,23 @@ module Amazonka.Rekognition
     -- ** LandmarkType
     LandmarkType (..),
 
+    -- ** LivenessSessionStatus
+    LivenessSessionStatus (..),
+
+    -- ** MediaAnalysisJobFailureCode
+    MediaAnalysisJobFailureCode (..),
+
+    -- ** MediaAnalysisJobStatus
+    MediaAnalysisJobStatus (..),
+
     -- ** OrientationCorrection
     OrientationCorrection (..),
 
     -- ** PersonTrackingSortBy
     PersonTrackingSortBy (..),
+
+    -- ** ProjectAutoUpdate
+    ProjectAutoUpdate (..),
 
     -- ** ProjectStatus
     ProjectStatus (..),
@@ -695,6 +832,21 @@ module Amazonka.Rekognition
     -- ** TextTypes
     TextTypes (..),
 
+    -- ** UnsearchedFaceReason
+    UnsearchedFaceReason (..),
+
+    -- ** UnsuccessfulFaceAssociationReason
+    UnsuccessfulFaceAssociationReason (..),
+
+    -- ** UnsuccessfulFaceDeletionReason
+    UnsuccessfulFaceDeletionReason (..),
+
+    -- ** UnsuccessfulFaceDisassociationReason
+    UnsuccessfulFaceDisassociationReason (..),
+
+    -- ** UserStatus
+    UserStatus (..),
+
     -- ** VideoColorRange
     VideoColorRange (..),
 
@@ -709,9 +861,17 @@ module Amazonka.Rekognition
     Asset (Asset'),
     newAsset,
 
+    -- ** AssociatedFace
+    AssociatedFace (AssociatedFace'),
+    newAssociatedFace,
+
     -- ** AudioMetadata
     AudioMetadata (AudioMetadata'),
     newAudioMetadata,
+
+    -- ** AuditImage
+    AuditImage (AuditImage'),
+    newAuditImage,
 
     -- ** Beard
     Beard (Beard'),
@@ -737,6 +897,14 @@ module Amazonka.Rekognition
     CelebrityRecognition (CelebrityRecognition'),
     newCelebrityRecognition,
 
+    -- ** Challenge
+    Challenge (Challenge'),
+    newChallenge,
+
+    -- ** ChallengePreference
+    ChallengePreference (ChallengePreference'),
+    newChallengePreference,
+
     -- ** CompareFacesMatch
     CompareFacesMatch (CompareFacesMatch'),
     newCompareFacesMatch,
@@ -761,13 +929,29 @@ module Amazonka.Rekognition
     ContentModerationDetection (ContentModerationDetection'),
     newContentModerationDetection,
 
+    -- ** ContentType
+    ContentType (ContentType'),
+    newContentType,
+
     -- ** CoversBodyPart
     CoversBodyPart (CoversBodyPart'),
     newCoversBodyPart,
 
+    -- ** CreateFaceLivenessSessionRequestSettings
+    CreateFaceLivenessSessionRequestSettings (CreateFaceLivenessSessionRequestSettings'),
+    newCreateFaceLivenessSessionRequestSettings,
+
     -- ** CustomLabel
     CustomLabel (CustomLabel'),
     newCustomLabel,
+
+    -- ** CustomizationFeatureConfig
+    CustomizationFeatureConfig (CustomizationFeatureConfig'),
+    newCustomizationFeatureConfig,
+
+    -- ** CustomizationFeatureContentModerationConfig
+    CustomizationFeatureContentModerationConfig (CustomizationFeatureContentModerationConfig'),
+    newCustomizationFeatureContentModerationConfig,
 
     -- ** DatasetChanges
     DatasetChanges (DatasetChanges'),
@@ -829,6 +1013,10 @@ module Amazonka.Rekognition
     DetectionFilter (DetectionFilter'),
     newDetectionFilter,
 
+    -- ** DisassociatedFace
+    DisassociatedFace (DisassociatedFace'),
+    newDisassociatedFace,
+
     -- ** DistributeDataset
     DistributeDataset (DistributeDataset'),
     newDistributeDataset,
@@ -848,6 +1036,10 @@ module Amazonka.Rekognition
     -- ** EvaluationResult
     EvaluationResult (EvaluationResult'),
     newEvaluationResult,
+
+    -- ** EyeDirection
+    EyeDirection (EyeDirection'),
+    newEyeDirection,
 
     -- ** EyeOpen
     EyeOpen (EyeOpen'),
@@ -873,6 +1065,10 @@ module Amazonka.Rekognition
     FaceMatch (FaceMatch'),
     newFaceMatch,
 
+    -- ** FaceOccluded
+    FaceOccluded (FaceOccluded'),
+    newFaceOccluded,
+
     -- ** FaceRecord
     FaceRecord (FaceRecord'),
     newFaceRecord,
@@ -880,6 +1076,10 @@ module Amazonka.Rekognition
     -- ** FaceSearchSettings
     FaceSearchSettings (FaceSearchSettings'),
     newFaceSearchSettings,
+
+    -- ** FeedbackItem
+    FeedbackItem (FeedbackItem'),
+    newFeedbackItem,
 
     -- ** Gender
     Gender (Gender'),
@@ -892,6 +1092,14 @@ module Amazonka.Rekognition
     -- ** Geometry
     Geometry (Geometry'),
     newGeometry,
+
+    -- ** GetContentModerationRequestMetadata
+    GetContentModerationRequestMetadata (GetContentModerationRequestMetadata'),
+    newGetContentModerationRequestMetadata,
+
+    -- ** GetLabelDetectionRequestMetadata
+    GetLabelDetectionRequestMetadata (GetLabelDetectionRequestMetadata'),
+    newGetLabelDetectionRequestMetadata,
 
     -- ** GroundTruthManifest
     GroundTruthManifest (GroundTruthManifest'),
@@ -960,6 +1168,50 @@ module Amazonka.Rekognition
     -- ** Landmark
     Landmark (Landmark'),
     newLandmark,
+
+    -- ** LivenessOutputConfig
+    LivenessOutputConfig (LivenessOutputConfig'),
+    newLivenessOutputConfig,
+
+    -- ** MatchedUser
+    MatchedUser (MatchedUser'),
+    newMatchedUser,
+
+    -- ** MediaAnalysisDetectModerationLabelsConfig
+    MediaAnalysisDetectModerationLabelsConfig (MediaAnalysisDetectModerationLabelsConfig'),
+    newMediaAnalysisDetectModerationLabelsConfig,
+
+    -- ** MediaAnalysisInput
+    MediaAnalysisInput (MediaAnalysisInput'),
+    newMediaAnalysisInput,
+
+    -- ** MediaAnalysisJobDescription
+    MediaAnalysisJobDescription (MediaAnalysisJobDescription'),
+    newMediaAnalysisJobDescription,
+
+    -- ** MediaAnalysisJobFailureDetails
+    MediaAnalysisJobFailureDetails (MediaAnalysisJobFailureDetails'),
+    newMediaAnalysisJobFailureDetails,
+
+    -- ** MediaAnalysisManifestSummary
+    MediaAnalysisManifestSummary (MediaAnalysisManifestSummary'),
+    newMediaAnalysisManifestSummary,
+
+    -- ** MediaAnalysisModelVersions
+    MediaAnalysisModelVersions (MediaAnalysisModelVersions'),
+    newMediaAnalysisModelVersions,
+
+    -- ** MediaAnalysisOperationsConfig
+    MediaAnalysisOperationsConfig (MediaAnalysisOperationsConfig'),
+    newMediaAnalysisOperationsConfig,
+
+    -- ** MediaAnalysisOutputConfig
+    MediaAnalysisOutputConfig (MediaAnalysisOutputConfig'),
+    newMediaAnalysisOutputConfig,
+
+    -- ** MediaAnalysisResults
+    MediaAnalysisResults (MediaAnalysisResults'),
+    newMediaAnalysisResults,
 
     -- ** ModerationLabel
     ModerationLabel (ModerationLabel'),
@@ -1045,6 +1297,18 @@ module Amazonka.Rekognition
     S3Object (S3Object'),
     newS3Object,
 
+    -- ** SearchedFace
+    SearchedFace (SearchedFace'),
+    newSearchedFace,
+
+    -- ** SearchedFaceDetails
+    SearchedFaceDetails (SearchedFaceDetails'),
+    newSearchedFaceDetails,
+
+    -- ** SearchedUser
+    SearchedUser (SearchedUser'),
+    newSearchedUser,
+
     -- ** SegmentDetection
     SegmentDetection (SegmentDetection'),
     newSegmentDetection,
@@ -1052,6 +1316,10 @@ module Amazonka.Rekognition
     -- ** SegmentTypeInfo
     SegmentTypeInfo (SegmentTypeInfo'),
     newSegmentTypeInfo,
+
+    -- ** SessionMetadata
+    SessionMetadata (SessionMetadata'),
+    newSessionMetadata,
 
     -- ** ShotSegment
     ShotSegment (ShotSegment'),
@@ -1153,9 +1421,37 @@ module Amazonka.Rekognition
     UnindexedFace (UnindexedFace'),
     newUnindexedFace,
 
+    -- ** UnsearchedFace
+    UnsearchedFace (UnsearchedFace'),
+    newUnsearchedFace,
+
+    -- ** UnsuccessfulFaceAssociation
+    UnsuccessfulFaceAssociation (UnsuccessfulFaceAssociation'),
+    newUnsuccessfulFaceAssociation,
+
+    -- ** UnsuccessfulFaceDeletion
+    UnsuccessfulFaceDeletion (UnsuccessfulFaceDeletion'),
+    newUnsuccessfulFaceDeletion,
+
+    -- ** UnsuccessfulFaceDisassociation
+    UnsuccessfulFaceDisassociation (UnsuccessfulFaceDisassociation'),
+    newUnsuccessfulFaceDisassociation,
+
+    -- ** User
+    User (User'),
+    newUser,
+
+    -- ** UserMatch
+    UserMatch (UserMatch'),
+    newUserMatch,
+
     -- ** ValidationData
     ValidationData (ValidationData'),
     newValidationData,
+
+    -- ** Versions
+    Versions (Versions'),
+    newVersions,
 
     -- ** Video
     Video (Video'),
@@ -1167,13 +1463,16 @@ module Amazonka.Rekognition
   )
 where
 
+import Amazonka.Rekognition.AssociateFaces
 import Amazonka.Rekognition.CompareFaces
 import Amazonka.Rekognition.CopyProjectVersion
 import Amazonka.Rekognition.CreateCollection
 import Amazonka.Rekognition.CreateDataset
+import Amazonka.Rekognition.CreateFaceLivenessSession
 import Amazonka.Rekognition.CreateProject
 import Amazonka.Rekognition.CreateProjectVersion
 import Amazonka.Rekognition.CreateStreamProcessor
+import Amazonka.Rekognition.CreateUser
 import Amazonka.Rekognition.DeleteCollection
 import Amazonka.Rekognition.DeleteDataset
 import Amazonka.Rekognition.DeleteFaces
@@ -1181,6 +1480,7 @@ import Amazonka.Rekognition.DeleteProject
 import Amazonka.Rekognition.DeleteProjectPolicy
 import Amazonka.Rekognition.DeleteProjectVersion
 import Amazonka.Rekognition.DeleteStreamProcessor
+import Amazonka.Rekognition.DeleteUser
 import Amazonka.Rekognition.DescribeCollection
 import Amazonka.Rekognition.DescribeDataset
 import Amazonka.Rekognition.DescribeProjectVersions
@@ -1192,13 +1492,16 @@ import Amazonka.Rekognition.DetectLabels
 import Amazonka.Rekognition.DetectModerationLabels
 import Amazonka.Rekognition.DetectProtectiveEquipment
 import Amazonka.Rekognition.DetectText
+import Amazonka.Rekognition.DisassociateFaces
 import Amazonka.Rekognition.DistributeDatasetEntries
 import Amazonka.Rekognition.GetCelebrityInfo
 import Amazonka.Rekognition.GetCelebrityRecognition
 import Amazonka.Rekognition.GetContentModeration
 import Amazonka.Rekognition.GetFaceDetection
+import Amazonka.Rekognition.GetFaceLivenessSessionResults
 import Amazonka.Rekognition.GetFaceSearch
 import Amazonka.Rekognition.GetLabelDetection
+import Amazonka.Rekognition.GetMediaAnalysisJob
 import Amazonka.Rekognition.GetPersonTracking
 import Amazonka.Rekognition.GetSegmentDetection
 import Amazonka.Rekognition.GetTextDetection
@@ -1208,18 +1511,23 @@ import Amazonka.Rekognition.ListCollections
 import Amazonka.Rekognition.ListDatasetEntries
 import Amazonka.Rekognition.ListDatasetLabels
 import Amazonka.Rekognition.ListFaces
+import Amazonka.Rekognition.ListMediaAnalysisJobs
 import Amazonka.Rekognition.ListProjectPolicies
 import Amazonka.Rekognition.ListStreamProcessors
 import Amazonka.Rekognition.ListTagsForResource
+import Amazonka.Rekognition.ListUsers
 import Amazonka.Rekognition.PutProjectPolicy
 import Amazonka.Rekognition.RecognizeCelebrities
 import Amazonka.Rekognition.SearchFaces
 import Amazonka.Rekognition.SearchFacesByImage
+import Amazonka.Rekognition.SearchUsers
+import Amazonka.Rekognition.SearchUsersByImage
 import Amazonka.Rekognition.StartCelebrityRecognition
 import Amazonka.Rekognition.StartContentModeration
 import Amazonka.Rekognition.StartFaceDetection
 import Amazonka.Rekognition.StartFaceSearch
 import Amazonka.Rekognition.StartLabelDetection
+import Amazonka.Rekognition.StartMediaAnalysisJob
 import Amazonka.Rekognition.StartPersonTracking
 import Amazonka.Rekognition.StartProjectVersion
 import Amazonka.Rekognition.StartSegmentDetection

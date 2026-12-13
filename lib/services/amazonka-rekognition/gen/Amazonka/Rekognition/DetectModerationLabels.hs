@@ -35,6 +35,9 @@
 -- reference to an image in an Amazon S3 bucket. If you use the AWS CLI to
 -- call Amazon Rekognition operations, passing image bytes is not
 -- supported. The image must be either a PNG or JPEG formatted file.
+--
+-- You can specify an adapter to use when retrieving label predictions by
+-- providing a @ProjectVersionArn@ to the @ProjectVersion@ argument.
 module Amazonka.Rekognition.DetectModerationLabels
   ( -- * Creating a Request
     DetectModerationLabels (..),
@@ -43,6 +46,7 @@ module Amazonka.Rekognition.DetectModerationLabels
     -- * Request Lenses
     detectModerationLabels_humanLoopConfig,
     detectModerationLabels_minConfidence,
+    detectModerationLabels_projectVersion,
     detectModerationLabels_image,
 
     -- * Destructuring the Response
@@ -50,9 +54,11 @@ module Amazonka.Rekognition.DetectModerationLabels
     newDetectModerationLabelsResponse,
 
     -- * Response Lenses
+    detectModerationLabelsResponse_contentTypes,
     detectModerationLabelsResponse_humanLoopActivationOutput,
     detectModerationLabelsResponse_moderationLabels,
     detectModerationLabelsResponse_moderationModelVersion,
+    detectModerationLabelsResponse_projectVersion,
     detectModerationLabelsResponse_httpStatus,
   )
 where
@@ -77,6 +83,10 @@ data DetectModerationLabels = DetectModerationLabels'
     -- If you don\'t specify @MinConfidence@, the operation returns labels with
     -- confidence values greater than or equal to 50 percent.
     minConfidence :: Prelude.Maybe Prelude.Double,
+    -- | Identifier for the custom adapter. Expects the ProjectVersionArn as a
+    -- value. Use the CreateProject or CreateProjectVersion APIs to create a
+    -- custom adapter.
+    projectVersion :: Prelude.Maybe Prelude.Text,
     -- | The input image as base64-encoded bytes or an S3 object. If you use the
     -- AWS CLI to call Amazon Rekognition operations, passing base64-encoded
     -- image bytes is not supported.
@@ -106,6 +116,10 @@ data DetectModerationLabels = DetectModerationLabels'
 -- If you don\'t specify @MinConfidence@, the operation returns labels with
 -- confidence values greater than or equal to 50 percent.
 --
+-- 'projectVersion', 'detectModerationLabels_projectVersion' - Identifier for the custom adapter. Expects the ProjectVersionArn as a
+-- value. Use the CreateProject or CreateProjectVersion APIs to create a
+-- custom adapter.
+--
 -- 'image', 'detectModerationLabels_image' - The input image as base64-encoded bytes or an S3 object. If you use the
 -- AWS CLI to call Amazon Rekognition operations, passing base64-encoded
 -- image bytes is not supported.
@@ -122,6 +136,7 @@ newDetectModerationLabels pImage_ =
     { humanLoopConfig =
         Prelude.Nothing,
       minConfidence = Prelude.Nothing,
+      projectVersion = Prelude.Nothing,
       image = pImage_
     }
 
@@ -138,6 +153,12 @@ detectModerationLabels_humanLoopConfig = Lens.lens (\DetectModerationLabels' {hu
 -- confidence values greater than or equal to 50 percent.
 detectModerationLabels_minConfidence :: Lens.Lens' DetectModerationLabels (Prelude.Maybe Prelude.Double)
 detectModerationLabels_minConfidence = Lens.lens (\DetectModerationLabels' {minConfidence} -> minConfidence) (\s@DetectModerationLabels' {} a -> s {minConfidence = a} :: DetectModerationLabels)
+
+-- | Identifier for the custom adapter. Expects the ProjectVersionArn as a
+-- value. Use the CreateProject or CreateProjectVersion APIs to create a
+-- custom adapter.
+detectModerationLabels_projectVersion :: Lens.Lens' DetectModerationLabels (Prelude.Maybe Prelude.Text)
+detectModerationLabels_projectVersion = Lens.lens (\DetectModerationLabels' {projectVersion} -> projectVersion) (\s@DetectModerationLabels' {} a -> s {projectVersion = a} :: DetectModerationLabels)
 
 -- | The input image as base64-encoded bytes or an S3 object. If you use the
 -- AWS CLI to call Amazon Rekognition operations, passing base64-encoded
@@ -159,12 +180,14 @@ instance Core.AWSRequest DetectModerationLabels where
     Response.receiveJSON
       ( \s h x ->
           DetectModerationLabelsResponse'
-            Prelude.<$> (x Data..?> "HumanLoopActivationOutput")
+            Prelude.<$> (x Data..?> "ContentTypes" Core..!@ Prelude.mempty)
+            Prelude.<*> (x Data..?> "HumanLoopActivationOutput")
             Prelude.<*> ( x
                             Data..?> "ModerationLabels"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ModerationModelVersion")
+            Prelude.<*> (x Data..?> "ProjectVersion")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
       )
 
@@ -173,13 +196,15 @@ instance Prelude.Hashable DetectModerationLabels where
     _salt
       `Prelude.hashWithSalt` humanLoopConfig
       `Prelude.hashWithSalt` minConfidence
+      `Prelude.hashWithSalt` projectVersion
       `Prelude.hashWithSalt` image
 
 instance Prelude.NFData DetectModerationLabels where
   rnf DetectModerationLabels' {..} =
-    Prelude.rnf humanLoopConfig `Prelude.seq`
-      Prelude.rnf minConfidence `Prelude.seq`
-        Prelude.rnf image
+    Prelude.rnf humanLoopConfig
+      `Prelude.seq` Prelude.rnf minConfidence
+      `Prelude.seq` Prelude.rnf projectVersion
+      `Prelude.seq` Prelude.rnf image
 
 instance Data.ToHeaders DetectModerationLabels where
   toHeaders =
@@ -203,6 +228,8 @@ instance Data.ToJSON DetectModerationLabels where
           [ ("HumanLoopConfig" Data..=)
               Prelude.<$> humanLoopConfig,
             ("MinConfidence" Data..=) Prelude.<$> minConfidence,
+            ("ProjectVersion" Data..=)
+              Prelude.<$> projectVersion,
             Prelude.Just ("Image" Data..= image)
           ]
       )
@@ -215,14 +242,24 @@ instance Data.ToQuery DetectModerationLabels where
 
 -- | /See:/ 'newDetectModerationLabelsResponse' smart constructor.
 data DetectModerationLabelsResponse = DetectModerationLabelsResponse'
-  { -- | Shows the results of the human in the loop evaluation.
+  { -- | A list of predicted results for the type of content an image contains.
+    -- For example, the image content might be from animation, sports, or a
+    -- video game.
+    contentTypes :: Prelude.Maybe [ContentType],
+    -- | Shows the results of the human in the loop evaluation.
     humanLoopActivationOutput :: Prelude.Maybe HumanLoopActivationOutput,
-    -- | Array of detected Moderation labels and the time, in milliseconds from
-    -- the start of the video, they were detected.
+    -- | Array of detected Moderation labels. For video operations, this includes
+    -- the time, in milliseconds from the start of the video, they were
+    -- detected.
     moderationLabels :: Prelude.Maybe [ModerationLabel],
-    -- | Version number of the moderation detection model that was used to detect
-    -- unsafe content.
+    -- | Version number of the base moderation detection model that was used to
+    -- detect unsafe content.
     moderationModelVersion :: Prelude.Maybe Prelude.Text,
+    -- | Identifier of the custom adapter that was used during inference. If
+    -- during inference the adapter was EXPIRED, then the parameter will not be
+    -- returned, indicating that a base moderation detection project version
+    -- was used.
+    projectVersion :: Prelude.Maybe Prelude.Text,
     -- | The response's http status code.
     httpStatus :: Prelude.Int
   }
@@ -236,13 +273,23 @@ data DetectModerationLabelsResponse = DetectModerationLabelsResponse'
 -- The following record fields are available, with the corresponding lenses provided
 -- for backwards compatibility:
 --
+-- 'contentTypes', 'detectModerationLabelsResponse_contentTypes' - A list of predicted results for the type of content an image contains.
+-- For example, the image content might be from animation, sports, or a
+-- video game.
+--
 -- 'humanLoopActivationOutput', 'detectModerationLabelsResponse_humanLoopActivationOutput' - Shows the results of the human in the loop evaluation.
 --
--- 'moderationLabels', 'detectModerationLabelsResponse_moderationLabels' - Array of detected Moderation labels and the time, in milliseconds from
--- the start of the video, they were detected.
+-- 'moderationLabels', 'detectModerationLabelsResponse_moderationLabels' - Array of detected Moderation labels. For video operations, this includes
+-- the time, in milliseconds from the start of the video, they were
+-- detected.
 --
--- 'moderationModelVersion', 'detectModerationLabelsResponse_moderationModelVersion' - Version number of the moderation detection model that was used to detect
--- unsafe content.
+-- 'moderationModelVersion', 'detectModerationLabelsResponse_moderationModelVersion' - Version number of the base moderation detection model that was used to
+-- detect unsafe content.
+--
+-- 'projectVersion', 'detectModerationLabelsResponse_projectVersion' - Identifier of the custom adapter that was used during inference. If
+-- during inference the adapter was EXPIRED, then the parameter will not be
+-- returned, indicating that a base moderation detection project version
+-- was used.
 --
 -- 'httpStatus', 'detectModerationLabelsResponse_httpStatus' - The response's http status code.
 newDetectModerationLabelsResponse ::
@@ -251,26 +298,42 @@ newDetectModerationLabelsResponse ::
   DetectModerationLabelsResponse
 newDetectModerationLabelsResponse pHttpStatus_ =
   DetectModerationLabelsResponse'
-    { humanLoopActivationOutput =
+    { contentTypes =
         Prelude.Nothing,
+      humanLoopActivationOutput = Prelude.Nothing,
       moderationLabels = Prelude.Nothing,
       moderationModelVersion = Prelude.Nothing,
+      projectVersion = Prelude.Nothing,
       httpStatus = pHttpStatus_
     }
+
+-- | A list of predicted results for the type of content an image contains.
+-- For example, the image content might be from animation, sports, or a
+-- video game.
+detectModerationLabelsResponse_contentTypes :: Lens.Lens' DetectModerationLabelsResponse (Prelude.Maybe [ContentType])
+detectModerationLabelsResponse_contentTypes = Lens.lens (\DetectModerationLabelsResponse' {contentTypes} -> contentTypes) (\s@DetectModerationLabelsResponse' {} a -> s {contentTypes = a} :: DetectModerationLabelsResponse) Prelude.. Lens.mapping Lens.coerced
 
 -- | Shows the results of the human in the loop evaluation.
 detectModerationLabelsResponse_humanLoopActivationOutput :: Lens.Lens' DetectModerationLabelsResponse (Prelude.Maybe HumanLoopActivationOutput)
 detectModerationLabelsResponse_humanLoopActivationOutput = Lens.lens (\DetectModerationLabelsResponse' {humanLoopActivationOutput} -> humanLoopActivationOutput) (\s@DetectModerationLabelsResponse' {} a -> s {humanLoopActivationOutput = a} :: DetectModerationLabelsResponse)
 
--- | Array of detected Moderation labels and the time, in milliseconds from
--- the start of the video, they were detected.
+-- | Array of detected Moderation labels. For video operations, this includes
+-- the time, in milliseconds from the start of the video, they were
+-- detected.
 detectModerationLabelsResponse_moderationLabels :: Lens.Lens' DetectModerationLabelsResponse (Prelude.Maybe [ModerationLabel])
 detectModerationLabelsResponse_moderationLabels = Lens.lens (\DetectModerationLabelsResponse' {moderationLabels} -> moderationLabels) (\s@DetectModerationLabelsResponse' {} a -> s {moderationLabels = a} :: DetectModerationLabelsResponse) Prelude.. Lens.mapping Lens.coerced
 
--- | Version number of the moderation detection model that was used to detect
--- unsafe content.
+-- | Version number of the base moderation detection model that was used to
+-- detect unsafe content.
 detectModerationLabelsResponse_moderationModelVersion :: Lens.Lens' DetectModerationLabelsResponse (Prelude.Maybe Prelude.Text)
 detectModerationLabelsResponse_moderationModelVersion = Lens.lens (\DetectModerationLabelsResponse' {moderationModelVersion} -> moderationModelVersion) (\s@DetectModerationLabelsResponse' {} a -> s {moderationModelVersion = a} :: DetectModerationLabelsResponse)
+
+-- | Identifier of the custom adapter that was used during inference. If
+-- during inference the adapter was EXPIRED, then the parameter will not be
+-- returned, indicating that a base moderation detection project version
+-- was used.
+detectModerationLabelsResponse_projectVersion :: Lens.Lens' DetectModerationLabelsResponse (Prelude.Maybe Prelude.Text)
+detectModerationLabelsResponse_projectVersion = Lens.lens (\DetectModerationLabelsResponse' {projectVersion} -> projectVersion) (\s@DetectModerationLabelsResponse' {} a -> s {projectVersion = a} :: DetectModerationLabelsResponse)
 
 -- | The response's http status code.
 detectModerationLabelsResponse_httpStatus :: Lens.Lens' DetectModerationLabelsResponse Prelude.Int
@@ -281,7 +344,9 @@ instance
     DetectModerationLabelsResponse
   where
   rnf DetectModerationLabelsResponse' {..} =
-    Prelude.rnf humanLoopActivationOutput `Prelude.seq`
-      Prelude.rnf moderationLabels `Prelude.seq`
-        Prelude.rnf moderationModelVersion `Prelude.seq`
-          Prelude.rnf httpStatus
+    Prelude.rnf contentTypes
+      `Prelude.seq` Prelude.rnf humanLoopActivationOutput
+      `Prelude.seq` Prelude.rnf moderationLabels
+      `Prelude.seq` Prelude.rnf moderationModelVersion
+      `Prelude.seq` Prelude.rnf projectVersion
+      `Prelude.seq` Prelude.rnf httpStatus

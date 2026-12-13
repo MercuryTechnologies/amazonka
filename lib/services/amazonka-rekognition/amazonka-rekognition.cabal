@@ -34,7 +34,7 @@ description:
 
 source-repository head
   type:     git
-  location: https://github.com/brendanhay/amazonka.git
+  location: git://github.com/brendanhay/amazonka.git
   subdir:   amazonka-rekognition
 
 library
@@ -46,13 +46,16 @@ library
 
   exposed-modules:
     Amazonka.Rekognition
+    Amazonka.Rekognition.AssociateFaces
     Amazonka.Rekognition.CompareFaces
     Amazonka.Rekognition.CopyProjectVersion
     Amazonka.Rekognition.CreateCollection
     Amazonka.Rekognition.CreateDataset
+    Amazonka.Rekognition.CreateFaceLivenessSession
     Amazonka.Rekognition.CreateProject
     Amazonka.Rekognition.CreateProjectVersion
     Amazonka.Rekognition.CreateStreamProcessor
+    Amazonka.Rekognition.CreateUser
     Amazonka.Rekognition.DeleteCollection
     Amazonka.Rekognition.DeleteDataset
     Amazonka.Rekognition.DeleteFaces
@@ -60,6 +63,7 @@ library
     Amazonka.Rekognition.DeleteProjectPolicy
     Amazonka.Rekognition.DeleteProjectVersion
     Amazonka.Rekognition.DeleteStreamProcessor
+    Amazonka.Rekognition.DeleteUser
     Amazonka.Rekognition.DescribeCollection
     Amazonka.Rekognition.DescribeDataset
     Amazonka.Rekognition.DescribeProjects
@@ -71,13 +75,16 @@ library
     Amazonka.Rekognition.DetectModerationLabels
     Amazonka.Rekognition.DetectProtectiveEquipment
     Amazonka.Rekognition.DetectText
+    Amazonka.Rekognition.DisassociateFaces
     Amazonka.Rekognition.DistributeDatasetEntries
     Amazonka.Rekognition.GetCelebrityInfo
     Amazonka.Rekognition.GetCelebrityRecognition
     Amazonka.Rekognition.GetContentModeration
     Amazonka.Rekognition.GetFaceDetection
+    Amazonka.Rekognition.GetFaceLivenessSessionResults
     Amazonka.Rekognition.GetFaceSearch
     Amazonka.Rekognition.GetLabelDetection
+    Amazonka.Rekognition.GetMediaAnalysisJob
     Amazonka.Rekognition.GetPersonTracking
     Amazonka.Rekognition.GetSegmentDetection
     Amazonka.Rekognition.GetTextDetection
@@ -87,18 +94,23 @@ library
     Amazonka.Rekognition.ListDatasetEntries
     Amazonka.Rekognition.ListDatasetLabels
     Amazonka.Rekognition.ListFaces
+    Amazonka.Rekognition.ListMediaAnalysisJobs
     Amazonka.Rekognition.ListProjectPolicies
     Amazonka.Rekognition.ListStreamProcessors
     Amazonka.Rekognition.ListTagsForResource
+    Amazonka.Rekognition.ListUsers
     Amazonka.Rekognition.PutProjectPolicy
     Amazonka.Rekognition.RecognizeCelebrities
     Amazonka.Rekognition.SearchFaces
     Amazonka.Rekognition.SearchFacesByImage
+    Amazonka.Rekognition.SearchUsers
+    Amazonka.Rekognition.SearchUsersByImage
     Amazonka.Rekognition.StartCelebrityRecognition
     Amazonka.Rekognition.StartContentModeration
     Amazonka.Rekognition.StartFaceDetection
     Amazonka.Rekognition.StartFaceSearch
     Amazonka.Rekognition.StartLabelDetection
+    Amazonka.Rekognition.StartMediaAnalysisJob
     Amazonka.Rekognition.StartPersonTracking
     Amazonka.Rekognition.StartProjectVersion
     Amazonka.Rekognition.StartSegmentDetection
@@ -110,8 +122,10 @@ library
     Amazonka.Rekognition.Types
     Amazonka.Rekognition.Types.AgeRange
     Amazonka.Rekognition.Types.Asset
+    Amazonka.Rekognition.Types.AssociatedFace
     Amazonka.Rekognition.Types.Attribute
     Amazonka.Rekognition.Types.AudioMetadata
+    Amazonka.Rekognition.Types.AuditImage
     Amazonka.Rekognition.Types.Beard
     Amazonka.Rekognition.Types.BlackFrame
     Amazonka.Rekognition.Types.BodyPart
@@ -120,15 +134,24 @@ library
     Amazonka.Rekognition.Types.CelebrityDetail
     Amazonka.Rekognition.Types.CelebrityRecognition
     Amazonka.Rekognition.Types.CelebrityRecognitionSortBy
+    Amazonka.Rekognition.Types.Challenge
+    Amazonka.Rekognition.Types.ChallengePreference
+    Amazonka.Rekognition.Types.ChallengeType
     Amazonka.Rekognition.Types.ComparedFace
     Amazonka.Rekognition.Types.ComparedSourceImageFace
     Amazonka.Rekognition.Types.CompareFacesMatch
     Amazonka.Rekognition.Types.ConnectedHomeSettings
     Amazonka.Rekognition.Types.ConnectedHomeSettingsForUpdate
     Amazonka.Rekognition.Types.ContentClassifier
+    Amazonka.Rekognition.Types.ContentModerationAggregateBy
     Amazonka.Rekognition.Types.ContentModerationDetection
     Amazonka.Rekognition.Types.ContentModerationSortBy
+    Amazonka.Rekognition.Types.ContentType
     Amazonka.Rekognition.Types.CoversBodyPart
+    Amazonka.Rekognition.Types.CreateFaceLivenessSessionRequestSettings
+    Amazonka.Rekognition.Types.CustomizationFeature
+    Amazonka.Rekognition.Types.CustomizationFeatureConfig
+    Amazonka.Rekognition.Types.CustomizationFeatureContentModerationConfig
     Amazonka.Rekognition.Types.CustomLabel
     Amazonka.Rekognition.Types.DatasetChanges
     Amazonka.Rekognition.Types.DatasetDescription
@@ -149,12 +172,14 @@ library
     Amazonka.Rekognition.Types.DetectLabelsImageQuality
     Amazonka.Rekognition.Types.DetectLabelsSettings
     Amazonka.Rekognition.Types.DetectTextFilters
+    Amazonka.Rekognition.Types.DisassociatedFace
     Amazonka.Rekognition.Types.DistributeDataset
     Amazonka.Rekognition.Types.DominantColor
     Amazonka.Rekognition.Types.Emotion
     Amazonka.Rekognition.Types.EmotionName
     Amazonka.Rekognition.Types.EquipmentDetection
     Amazonka.Rekognition.Types.EvaluationResult
+    Amazonka.Rekognition.Types.EyeDirection
     Amazonka.Rekognition.Types.Eyeglasses
     Amazonka.Rekognition.Types.EyeOpen
     Amazonka.Rekognition.Types.Face
@@ -162,13 +187,18 @@ library
     Amazonka.Rekognition.Types.FaceDetail
     Amazonka.Rekognition.Types.FaceDetection
     Amazonka.Rekognition.Types.FaceMatch
+    Amazonka.Rekognition.Types.FaceOccluded
     Amazonka.Rekognition.Types.FaceRecord
     Amazonka.Rekognition.Types.FaceSearchSettings
     Amazonka.Rekognition.Types.FaceSearchSortBy
+    Amazonka.Rekognition.Types.FeedbackCode
+    Amazonka.Rekognition.Types.FeedbackItem
     Amazonka.Rekognition.Types.Gender
     Amazonka.Rekognition.Types.GenderType
     Amazonka.Rekognition.Types.GeneralLabelsSettings
     Amazonka.Rekognition.Types.Geometry
+    Amazonka.Rekognition.Types.GetContentModerationRequestMetadata
+    Amazonka.Rekognition.Types.GetLabelDetectionRequestMetadata
     Amazonka.Rekognition.Types.GroundTruthManifest
     Amazonka.Rekognition.Types.HumanLoopActivationOutput
     Amazonka.Rekognition.Types.HumanLoopConfig
@@ -191,6 +221,20 @@ library
     Amazonka.Rekognition.Types.LabelDetectionSortBy
     Amazonka.Rekognition.Types.Landmark
     Amazonka.Rekognition.Types.LandmarkType
+    Amazonka.Rekognition.Types.LivenessOutputConfig
+    Amazonka.Rekognition.Types.LivenessSessionStatus
+    Amazonka.Rekognition.Types.MatchedUser
+    Amazonka.Rekognition.Types.MediaAnalysisDetectModerationLabelsConfig
+    Amazonka.Rekognition.Types.MediaAnalysisInput
+    Amazonka.Rekognition.Types.MediaAnalysisJobDescription
+    Amazonka.Rekognition.Types.MediaAnalysisJobFailureCode
+    Amazonka.Rekognition.Types.MediaAnalysisJobFailureDetails
+    Amazonka.Rekognition.Types.MediaAnalysisJobStatus
+    Amazonka.Rekognition.Types.MediaAnalysisManifestSummary
+    Amazonka.Rekognition.Types.MediaAnalysisModelVersions
+    Amazonka.Rekognition.Types.MediaAnalysisOperationsConfig
+    Amazonka.Rekognition.Types.MediaAnalysisOutputConfig
+    Amazonka.Rekognition.Types.MediaAnalysisResults
     Amazonka.Rekognition.Types.ModerationLabel
     Amazonka.Rekognition.Types.MouthOpen
     Amazonka.Rekognition.Types.Mustache
@@ -204,6 +248,7 @@ library
     Amazonka.Rekognition.Types.PersonTrackingSortBy
     Amazonka.Rekognition.Types.Point
     Amazonka.Rekognition.Types.Pose
+    Amazonka.Rekognition.Types.ProjectAutoUpdate
     Amazonka.Rekognition.Types.ProjectDescription
     Amazonka.Rekognition.Types.ProjectPolicy
     Amazonka.Rekognition.Types.ProjectStatus
@@ -219,9 +264,13 @@ library
     Amazonka.Rekognition.Types.RegionOfInterest
     Amazonka.Rekognition.Types.S3Destination
     Amazonka.Rekognition.Types.S3Object
+    Amazonka.Rekognition.Types.SearchedFace
+    Amazonka.Rekognition.Types.SearchedFaceDetails
+    Amazonka.Rekognition.Types.SearchedUser
     Amazonka.Rekognition.Types.SegmentDetection
     Amazonka.Rekognition.Types.SegmentType
     Amazonka.Rekognition.Types.SegmentTypeInfo
+    Amazonka.Rekognition.Types.SessionMetadata
     Amazonka.Rekognition.Types.ShotSegment
     Amazonka.Rekognition.Types.Smile
     Amazonka.Rekognition.Types.StartSegmentDetectionFilters
@@ -251,7 +300,19 @@ library
     Amazonka.Rekognition.Types.TrainingData
     Amazonka.Rekognition.Types.TrainingDataResult
     Amazonka.Rekognition.Types.UnindexedFace
+    Amazonka.Rekognition.Types.UnsearchedFace
+    Amazonka.Rekognition.Types.UnsearchedFaceReason
+    Amazonka.Rekognition.Types.UnsuccessfulFaceAssociation
+    Amazonka.Rekognition.Types.UnsuccessfulFaceAssociationReason
+    Amazonka.Rekognition.Types.UnsuccessfulFaceDeletion
+    Amazonka.Rekognition.Types.UnsuccessfulFaceDeletionReason
+    Amazonka.Rekognition.Types.UnsuccessfulFaceDisassociation
+    Amazonka.Rekognition.Types.UnsuccessfulFaceDisassociationReason
+    Amazonka.Rekognition.Types.User
+    Amazonka.Rekognition.Types.UserMatch
+    Amazonka.Rekognition.Types.UserStatus
     Amazonka.Rekognition.Types.ValidationData
+    Amazonka.Rekognition.Types.Versions
     Amazonka.Rekognition.Types.Video
     Amazonka.Rekognition.Types.VideoColorRange
     Amazonka.Rekognition.Types.VideoJobStatus

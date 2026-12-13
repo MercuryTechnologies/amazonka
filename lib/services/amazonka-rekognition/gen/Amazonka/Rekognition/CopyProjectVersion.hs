@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Copies a version of an Amazon Rekognition Custom Labels model from a
 -- source project to a destination project. The source and destination
 -- projects can be in different AWS accounts but must be in the same AWS
@@ -38,6 +40,8 @@
 -- If you are copying a model version to a project in the same AWS account,
 -- you don\'t need to create a project policy.
 --
+-- Copying project versions is supported only for Custom Labels models.
+--
 -- To copy a model, the destination project, source project, and source
 -- model version must already exist.
 --
@@ -45,6 +49,9 @@
 -- status, call DescribeProjectVersions and check the value of @Status@ in
 -- the ProjectVersionDescription object. The copy operation has finished
 -- when the value of @Status@ is @COPYING_COMPLETED@.
+--
+-- This operation requires permissions to perform the
+-- @rekognition:CopyProjectVersion@ action.
 module Amazonka.Rekognition.CopyProjectVersion
   ( -- * Creating a Request
     CopyProjectVersion (..),
@@ -266,13 +273,13 @@ instance Prelude.Hashable CopyProjectVersion where
 
 instance Prelude.NFData CopyProjectVersion where
   rnf CopyProjectVersion' {..} =
-    Prelude.rnf kmsKeyId `Prelude.seq`
-      Prelude.rnf tags `Prelude.seq`
-        Prelude.rnf sourceProjectArn `Prelude.seq`
-          Prelude.rnf sourceProjectVersionArn `Prelude.seq`
-            Prelude.rnf destinationProjectArn `Prelude.seq`
-              Prelude.rnf versionName `Prelude.seq`
-                Prelude.rnf outputConfig
+    Prelude.rnf kmsKeyId
+      `Prelude.seq` Prelude.rnf tags
+      `Prelude.seq` Prelude.rnf sourceProjectArn
+      `Prelude.seq` Prelude.rnf sourceProjectVersionArn
+      `Prelude.seq` Prelude.rnf destinationProjectArn
+      `Prelude.seq` Prelude.rnf versionName
+      `Prelude.seq` Prelude.rnf outputConfig
 
 instance Data.ToHeaders CopyProjectVersion where
   toHeaders =
@@ -357,5 +364,5 @@ copyProjectVersionResponse_httpStatus = Lens.lens (\CopyProjectVersionResponse' 
 
 instance Prelude.NFData CopyProjectVersionResponse where
   rnf CopyProjectVersionResponse' {..} =
-    Prelude.rnf projectVersionArn `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf projectVersionArn
+      `Prelude.seq` Prelude.rnf httpStatus

@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Deletes an existing Amazon Rekognition Custom Labels dataset. Deleting a
 -- dataset might take while. Use DescribeDataset to check the current
 -- status. The dataset is still deleting if the value of @Status@ is

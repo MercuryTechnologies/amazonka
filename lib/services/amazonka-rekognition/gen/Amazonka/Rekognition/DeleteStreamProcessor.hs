@@ -20,6 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- Service availability notice: Streaming Video and Bulk Image Analysis is
+-- no longer available to new customers. For more information, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html Rekognition feature availability changes>.
+--
+-- __This change does not impact the availability of other Amazon
+-- Rekognition features.__
+--
 -- Deletes the stream processor identified by @Name@. You assign the value
 -- for @Name@ when you create the stream processor with
 -- CreateStreamProcessor. You might not be able to use the same name for a

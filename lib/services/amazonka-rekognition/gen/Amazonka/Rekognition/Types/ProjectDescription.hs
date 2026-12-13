@@ -23,7 +23,9 @@ import qualified Amazonka.Core as Core
 import qualified Amazonka.Core.Lens.Internal as Lens
 import qualified Amazonka.Data as Data
 import qualified Amazonka.Prelude as Prelude
+import Amazonka.Rekognition.Types.CustomizationFeature
 import Amazonka.Rekognition.Types.DatasetMetadata
+import Amazonka.Rekognition.Types.ProjectAutoUpdate
 import Amazonka.Rekognition.Types.ProjectStatus
 
 -- | A description of an Amazon Rekognition Custom Labels project. For more
@@ -31,10 +33,15 @@ import Amazonka.Rekognition.Types.ProjectStatus
 --
 -- /See:/ 'newProjectDescription' smart constructor.
 data ProjectDescription = ProjectDescription'
-  { -- | The Unix timestamp for the date and time that the project was created.
+  { -- | Indicates whether automatic retraining will be attempted for the
+    -- versions of the project. Applies only to adapters.
+    autoUpdate :: Prelude.Maybe ProjectAutoUpdate,
+    -- | The Unix timestamp for the date and time that the project was created.
     creationTimestamp :: Prelude.Maybe Data.POSIX,
     -- | Information about the training and test datasets in the project.
     datasets :: Prelude.Maybe [DatasetMetadata],
+    -- | Specifies the project that is being customized.
+    feature :: Prelude.Maybe CustomizationFeature,
     -- | The Amazon Resource Name (ARN) of the project.
     projectArn :: Prelude.Maybe Prelude.Text,
     -- | The current status of the project.
@@ -50,9 +57,14 @@ data ProjectDescription = ProjectDescription'
 -- The following record fields are available, with the corresponding lenses provided
 -- for backwards compatibility:
 --
+-- 'autoUpdate', 'projectDescription_autoUpdate' - Indicates whether automatic retraining will be attempted for the
+-- versions of the project. Applies only to adapters.
+--
 -- 'creationTimestamp', 'projectDescription_creationTimestamp' - The Unix timestamp for the date and time that the project was created.
 --
 -- 'datasets', 'projectDescription_datasets' - Information about the training and test datasets in the project.
+--
+-- 'feature', 'projectDescription_feature' - Specifies the project that is being customized.
 --
 -- 'projectArn', 'projectDescription_projectArn' - The Amazon Resource Name (ARN) of the project.
 --
@@ -61,12 +73,18 @@ newProjectDescription ::
   ProjectDescription
 newProjectDescription =
   ProjectDescription'
-    { creationTimestamp =
-        Prelude.Nothing,
+    { autoUpdate = Prelude.Nothing,
+      creationTimestamp = Prelude.Nothing,
       datasets = Prelude.Nothing,
+      feature = Prelude.Nothing,
       projectArn = Prelude.Nothing,
       status = Prelude.Nothing
     }
+
+-- | Indicates whether automatic retraining will be attempted for the
+-- versions of the project. Applies only to adapters.
+projectDescription_autoUpdate :: Lens.Lens' ProjectDescription (Prelude.Maybe ProjectAutoUpdate)
+projectDescription_autoUpdate = Lens.lens (\ProjectDescription' {autoUpdate} -> autoUpdate) (\s@ProjectDescription' {} a -> s {autoUpdate = a} :: ProjectDescription)
 
 -- | The Unix timestamp for the date and time that the project was created.
 projectDescription_creationTimestamp :: Lens.Lens' ProjectDescription (Prelude.Maybe Prelude.UTCTime)
@@ -75,6 +93,10 @@ projectDescription_creationTimestamp = Lens.lens (\ProjectDescription' {creation
 -- | Information about the training and test datasets in the project.
 projectDescription_datasets :: Lens.Lens' ProjectDescription (Prelude.Maybe [DatasetMetadata])
 projectDescription_datasets = Lens.lens (\ProjectDescription' {datasets} -> datasets) (\s@ProjectDescription' {} a -> s {datasets = a} :: ProjectDescription) Prelude.. Lens.mapping Lens.coerced
+
+-- | Specifies the project that is being customized.
+projectDescription_feature :: Lens.Lens' ProjectDescription (Prelude.Maybe CustomizationFeature)
+projectDescription_feature = Lens.lens (\ProjectDescription' {feature} -> feature) (\s@ProjectDescription' {} a -> s {feature = a} :: ProjectDescription)
 
 -- | The Amazon Resource Name (ARN) of the project.
 projectDescription_projectArn :: Lens.Lens' ProjectDescription (Prelude.Maybe Prelude.Text)
@@ -90,8 +112,10 @@ instance Data.FromJSON ProjectDescription where
       "ProjectDescription"
       ( \x ->
           ProjectDescription'
-            Prelude.<$> (x Data..:? "CreationTimestamp")
+            Prelude.<$> (x Data..:? "AutoUpdate")
+            Prelude.<*> (x Data..:? "CreationTimestamp")
             Prelude.<*> (x Data..:? "Datasets" Data..!= Prelude.mempty)
+            Prelude.<*> (x Data..:? "Feature")
             Prelude.<*> (x Data..:? "ProjectArn")
             Prelude.<*> (x Data..:? "Status")
       )
@@ -99,14 +123,18 @@ instance Data.FromJSON ProjectDescription where
 instance Prelude.Hashable ProjectDescription where
   hashWithSalt _salt ProjectDescription' {..} =
     _salt
+      `Prelude.hashWithSalt` autoUpdate
       `Prelude.hashWithSalt` creationTimestamp
       `Prelude.hashWithSalt` datasets
+      `Prelude.hashWithSalt` feature
       `Prelude.hashWithSalt` projectArn
       `Prelude.hashWithSalt` status
 
 instance Prelude.NFData ProjectDescription where
   rnf ProjectDescription' {..} =
-    Prelude.rnf creationTimestamp `Prelude.seq`
-      Prelude.rnf datasets `Prelude.seq`
-        Prelude.rnf projectArn `Prelude.seq`
-          Prelude.rnf status
+    Prelude.rnf autoUpdate
+      `Prelude.seq` Prelude.rnf creationTimestamp
+      `Prelude.seq` Prelude.rnf datasets
+      `Prelude.seq` Prelude.rnf feature
+      `Prelude.seq` Prelude.rnf projectArn
+      `Prelude.seq` Prelude.rnf status

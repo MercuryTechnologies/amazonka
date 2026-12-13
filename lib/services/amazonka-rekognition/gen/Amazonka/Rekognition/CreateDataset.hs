@@ -20,13 +20,15 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Creates a new Amazon Rekognition Custom Labels dataset. You can create a
 -- dataset by using an Amazon Sagemaker format manifest file or by copying
 -- an existing Amazon Rekognition Custom Labels dataset.
 --
--- To create a training dataset for a project, specify @train@ for the
+-- To create a training dataset for a project, specify @TRAIN@ for the
 -- value of @DatasetType@. To create the test dataset for a project,
--- specify @test@ for the value of @DatasetType@.
+-- specify @TEST@ for the value of @DatasetType@.
 --
 -- The response from @CreateDataset@ is the Amazon Resource Name (ARN) for
 -- the dataset. Creating a dataset takes a while to complete. Use
@@ -54,6 +56,7 @@ module Amazonka.Rekognition.CreateDataset
 
     -- * Request Lenses
     createDataset_datasetSource,
+    createDataset_tags,
     createDataset_datasetType,
     createDataset_projectArn,
 
@@ -83,8 +86,10 @@ data CreateDataset = CreateDataset'
     -- dataset is created. To add labeled images to the dataset, You can use
     -- the console or call UpdateDatasetEntries.
     datasetSource :: Prelude.Maybe DatasetSource,
-    -- | The type of the dataset. Specify @train@ to create a training dataset.
-    -- Specify @test@ to create a test dataset.
+    -- | A set of tags (key-value pairs) that you want to attach to the dataset.
+    tags :: Prelude.Maybe (Prelude.HashMap Prelude.Text Prelude.Text),
+    -- | The type of the dataset. Specify @TRAIN@ to create a training dataset.
+    -- Specify @TEST@ to create a test dataset.
     datasetType :: DatasetType,
     -- | The ARN of the Amazon Rekognition Custom Labels project to which you
     -- want to asssign the dataset.
@@ -106,8 +111,10 @@ data CreateDataset = CreateDataset'
 -- dataset is created. To add labeled images to the dataset, You can use
 -- the console or call UpdateDatasetEntries.
 --
--- 'datasetType', 'createDataset_datasetType' - The type of the dataset. Specify @train@ to create a training dataset.
--- Specify @test@ to create a test dataset.
+-- 'tags', 'createDataset_tags' - A set of tags (key-value pairs) that you want to attach to the dataset.
+--
+-- 'datasetType', 'createDataset_datasetType' - The type of the dataset. Specify @TRAIN@ to create a training dataset.
+-- Specify @TEST@ to create a test dataset.
 --
 -- 'projectArn', 'createDataset_projectArn' - The ARN of the Amazon Rekognition Custom Labels project to which you
 -- want to asssign the dataset.
@@ -120,6 +127,7 @@ newCreateDataset ::
 newCreateDataset pDatasetType_ pProjectArn_ =
   CreateDataset'
     { datasetSource = Prelude.Nothing,
+      tags = Prelude.Nothing,
       datasetType = pDatasetType_,
       projectArn = pProjectArn_
     }
@@ -132,8 +140,12 @@ newCreateDataset pDatasetType_ pProjectArn_ =
 createDataset_datasetSource :: Lens.Lens' CreateDataset (Prelude.Maybe DatasetSource)
 createDataset_datasetSource = Lens.lens (\CreateDataset' {datasetSource} -> datasetSource) (\s@CreateDataset' {} a -> s {datasetSource = a} :: CreateDataset)
 
--- | The type of the dataset. Specify @train@ to create a training dataset.
--- Specify @test@ to create a test dataset.
+-- | A set of tags (key-value pairs) that you want to attach to the dataset.
+createDataset_tags :: Lens.Lens' CreateDataset (Prelude.Maybe (Prelude.HashMap Prelude.Text Prelude.Text))
+createDataset_tags = Lens.lens (\CreateDataset' {tags} -> tags) (\s@CreateDataset' {} a -> s {tags = a} :: CreateDataset) Prelude.. Lens.mapping Lens.coerced
+
+-- | The type of the dataset. Specify @TRAIN@ to create a training dataset.
+-- Specify @TEST@ to create a test dataset.
 createDataset_datasetType :: Lens.Lens' CreateDataset DatasetType
 createDataset_datasetType = Lens.lens (\CreateDataset' {datasetType} -> datasetType) (\s@CreateDataset' {} a -> s {datasetType = a} :: CreateDataset)
 
@@ -160,14 +172,16 @@ instance Prelude.Hashable CreateDataset where
   hashWithSalt _salt CreateDataset' {..} =
     _salt
       `Prelude.hashWithSalt` datasetSource
+      `Prelude.hashWithSalt` tags
       `Prelude.hashWithSalt` datasetType
       `Prelude.hashWithSalt` projectArn
 
 instance Prelude.NFData CreateDataset where
   rnf CreateDataset' {..} =
-    Prelude.rnf datasetSource `Prelude.seq`
-      Prelude.rnf datasetType `Prelude.seq`
-        Prelude.rnf projectArn
+    Prelude.rnf datasetSource
+      `Prelude.seq` Prelude.rnf tags
+      `Prelude.seq` Prelude.rnf datasetType
+      `Prelude.seq` Prelude.rnf projectArn
 
 instance Data.ToHeaders CreateDataset where
   toHeaders =
@@ -189,6 +203,7 @@ instance Data.ToJSON CreateDataset where
     Data.object
       ( Prelude.catMaybes
           [ ("DatasetSource" Data..=) Prelude.<$> datasetSource,
+            ("Tags" Data..=) Prelude.<$> tags,
             Prelude.Just ("DatasetType" Data..= datasetType),
             Prelude.Just ("ProjectArn" Data..= projectArn)
           ]
@@ -241,5 +256,5 @@ createDatasetResponse_httpStatus = Lens.lens (\CreateDatasetResponse' {httpStatu
 
 instance Prelude.NFData CreateDatasetResponse where
   rnf CreateDatasetResponse' {..} =
-    Prelude.rnf datasetArn `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf datasetArn
+      `Prelude.seq` Prelude.rnf httpStatus

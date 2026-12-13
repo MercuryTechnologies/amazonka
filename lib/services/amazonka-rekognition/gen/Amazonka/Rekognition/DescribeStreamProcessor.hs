@@ -20,6 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- Service availability notice: Streaming Video and Bulk Image Analysis is
+-- no longer available to new customers. For more information, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html Rekognition feature availability changes>.
+--
+-- __This change does not impact the availability of other Amazon
+-- Rekognition features.__
+--
 -- Provides information about a stream processor created by
 -- CreateStreamProcessor. You can get information about the input and
 -- output streams, the input parameters for the face recognition being
@@ -348,18 +355,18 @@ instance
     DescribeStreamProcessorResponse
   where
   rnf DescribeStreamProcessorResponse' {..} =
-    Prelude.rnf creationTimestamp `Prelude.seq`
-      Prelude.rnf dataSharingPreference `Prelude.seq`
-        Prelude.rnf input `Prelude.seq`
-          Prelude.rnf kmsKeyId `Prelude.seq`
-            Prelude.rnf lastUpdateTimestamp `Prelude.seq`
-              Prelude.rnf name `Prelude.seq`
-                Prelude.rnf notificationChannel `Prelude.seq`
-                  Prelude.rnf output `Prelude.seq`
-                    Prelude.rnf regionsOfInterest `Prelude.seq`
-                      Prelude.rnf roleArn `Prelude.seq`
-                        Prelude.rnf settings `Prelude.seq`
-                          Prelude.rnf status `Prelude.seq`
-                            Prelude.rnf statusMessage `Prelude.seq`
-                              Prelude.rnf streamProcessorArn `Prelude.seq`
-                                Prelude.rnf httpStatus
+    Prelude.rnf creationTimestamp
+      `Prelude.seq` Prelude.rnf dataSharingPreference
+      `Prelude.seq` Prelude.rnf input
+      `Prelude.seq` Prelude.rnf kmsKeyId
+      `Prelude.seq` Prelude.rnf lastUpdateTimestamp
+      `Prelude.seq` Prelude.rnf name
+      `Prelude.seq` Prelude.rnf notificationChannel
+      `Prelude.seq` Prelude.rnf output
+      `Prelude.seq` Prelude.rnf regionsOfInterest
+      `Prelude.seq` Prelude.rnf roleArn
+      `Prelude.seq` Prelude.rnf settings
+      `Prelude.seq` Prelude.rnf status
+      `Prelude.seq` Prelude.rnf statusMessage
+      `Prelude.seq` Prelude.rnf streamProcessorArn
+      `Prelude.seq` Prelude.rnf httpStatus

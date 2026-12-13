@@ -29,8 +29,8 @@ import Amazonka.Rekognition.Types.Asset
 --
 -- /See:/ 'newTrainingData' smart constructor.
 data TrainingData = TrainingData'
-  { -- | A Sagemaker GroundTruth manifest file that contains the training images
-    -- (assets).
+  { -- | A manifest file that contains references to the training images and
+    -- ground-truth annotations.
     assets :: Prelude.Maybe [Asset]
   }
   deriving (Prelude.Eq, Prelude.Read, Prelude.Show, Prelude.Generic)
@@ -43,15 +43,15 @@ data TrainingData = TrainingData'
 -- The following record fields are available, with the corresponding lenses provided
 -- for backwards compatibility:
 --
--- 'assets', 'trainingData_assets' - A Sagemaker GroundTruth manifest file that contains the training images
--- (assets).
+-- 'assets', 'trainingData_assets' - A manifest file that contains references to the training images and
+-- ground-truth annotations.
 newTrainingData ::
   TrainingData
 newTrainingData =
   TrainingData' {assets = Prelude.Nothing}
 
--- | A Sagemaker GroundTruth manifest file that contains the training images
--- (assets).
+-- | A manifest file that contains references to the training images and
+-- ground-truth annotations.
 trainingData_assets :: Lens.Lens' TrainingData (Prelude.Maybe [Asset])
 trainingData_assets = Lens.lens (\TrainingData' {assets} -> assets) (\s@TrainingData' {} a -> s {assets = a} :: TrainingData) Prelude.. Lens.mapping Lens.coerced
 

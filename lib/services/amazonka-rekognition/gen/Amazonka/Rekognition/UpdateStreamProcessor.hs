@@ -20,6 +20,13 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- Service availability notice: Streaming Video and Bulk Image Analysis is
+-- no longer available to new customers. For more information, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html Rekognition feature availability changes>.
+--
+-- __This change does not impact the availability of other Amazon
+-- Rekognition features.__
+--
 -- Allows you to update a stream processor. You can change some settings
 -- and regions of interest and delete certain parameters.
 module Amazonka.Rekognition.UpdateStreamProcessor
@@ -162,11 +169,11 @@ instance Prelude.Hashable UpdateStreamProcessor where
 
 instance Prelude.NFData UpdateStreamProcessor where
   rnf UpdateStreamProcessor' {..} =
-    Prelude.rnf dataSharingPreferenceForUpdate `Prelude.seq`
-      Prelude.rnf parametersToDelete `Prelude.seq`
-        Prelude.rnf regionsOfInterestForUpdate `Prelude.seq`
-          Prelude.rnf settingsForUpdate `Prelude.seq`
-            Prelude.rnf name
+    Prelude.rnf dataSharingPreferenceForUpdate
+      `Prelude.seq` Prelude.rnf parametersToDelete
+      `Prelude.seq` Prelude.rnf regionsOfInterestForUpdate
+      `Prelude.seq` Prelude.rnf settingsForUpdate
+      `Prelude.seq` Prelude.rnf name
 
 instance Data.ToHeaders UpdateStreamProcessor where
   toHeaders =

@@ -20,8 +20,14 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Stops a running model. The operation might take a while to complete. To
--- check the current status, call DescribeProjectVersions.
+-- check the current status, call DescribeProjectVersions. Only applies to
+-- Custom Labels projects.
+--
+-- This operation requires permissions to perform the
+-- @rekognition:StopProjectVersion@ action.
 module Amazonka.Rekognition.StopProjectVersion
   ( -- * Creating a Request
     StopProjectVersion (..),
@@ -51,7 +57,7 @@ import qualified Amazonka.Response as Response
 -- | /See:/ 'newStopProjectVersion' smart constructor.
 data StopProjectVersion = StopProjectVersion'
   { -- | The Amazon Resource Name (ARN) of the model version that you want to
-    -- delete.
+    -- stop.
     --
     -- This operation requires permissions to perform the
     -- @rekognition:StopProjectVersion@ action.
@@ -68,7 +74,7 @@ data StopProjectVersion = StopProjectVersion'
 -- for backwards compatibility:
 --
 -- 'projectVersionArn', 'stopProjectVersion_projectVersionArn' - The Amazon Resource Name (ARN) of the model version that you want to
--- delete.
+-- stop.
 --
 -- This operation requires permissions to perform the
 -- @rekognition:StopProjectVersion@ action.
@@ -83,7 +89,7 @@ newStopProjectVersion pProjectVersionArn_ =
     }
 
 -- | The Amazon Resource Name (ARN) of the model version that you want to
--- delete.
+-- stop.
 --
 -- This operation requires permissions to perform the
 -- @rekognition:StopProjectVersion@ action.
@@ -183,5 +189,5 @@ stopProjectVersionResponse_httpStatus = Lens.lens (\StopProjectVersionResponse' 
 
 instance Prelude.NFData StopProjectVersionResponse where
   rnf StopProjectVersionResponse' {..} =
-    Prelude.rnf status `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf status
+      `Prelude.seq` Prelude.rnf httpStatus

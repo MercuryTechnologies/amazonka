@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Describes an Amazon Rekognition Custom Labels dataset. You can get
 -- information such as the current status of a dataset and statistics about
 -- the images and labels in a dataset.
@@ -169,5 +171,5 @@ describeDatasetResponse_httpStatus = Lens.lens (\DescribeDatasetResponse' {httpS
 
 instance Prelude.NFData DescribeDatasetResponse where
   rnf DescribeDatasetResponse' {..} =
-    Prelude.rnf datasetDescription `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf datasetDescription
+      `Prelude.seq` Prelude.rnf httpStatus

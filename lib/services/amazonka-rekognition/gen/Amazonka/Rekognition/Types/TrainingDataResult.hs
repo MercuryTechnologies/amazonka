@@ -26,18 +26,18 @@ import qualified Amazonka.Prelude as Prelude
 import Amazonka.Rekognition.Types.TrainingData
 import Amazonka.Rekognition.Types.ValidationData
 
--- | Sagemaker Groundtruth format manifest files for the input, output and
--- validation datasets that are used and created during testing.
+-- | The data validation manifest created for the training dataset during
+-- model training.
 --
 -- /See:/ 'newTrainingDataResult' smart constructor.
 data TrainingDataResult = TrainingDataResult'
-  { -- | The training assets that you supplied for training.
+  { -- | The training data that you supplied.
     input :: Prelude.Maybe TrainingData,
-    -- | The images (assets) that were actually trained by Amazon Rekognition
-    -- Custom Labels.
+    -- | Reference to images (assets) that were actually used during training
+    -- with trained model predictions.
     output :: Prelude.Maybe TrainingData,
-    -- | The location of the data validation manifest. The data validation
-    -- manifest is created for the training dataset during model training.
+    -- | A manifest that you supplied for training, with validation results for
+    -- each line.
     validation :: Prelude.Maybe ValidationData
   }
   deriving (Prelude.Eq, Prelude.Read, Prelude.Show, Prelude.Generic)
@@ -50,13 +50,13 @@ data TrainingDataResult = TrainingDataResult'
 -- The following record fields are available, with the corresponding lenses provided
 -- for backwards compatibility:
 --
--- 'input', 'trainingDataResult_input' - The training assets that you supplied for training.
+-- 'input', 'trainingDataResult_input' - The training data that you supplied.
 --
--- 'output', 'trainingDataResult_output' - The images (assets) that were actually trained by Amazon Rekognition
--- Custom Labels.
+-- 'output', 'trainingDataResult_output' - Reference to images (assets) that were actually used during training
+-- with trained model predictions.
 --
--- 'validation', 'trainingDataResult_validation' - The location of the data validation manifest. The data validation
--- manifest is created for the training dataset during model training.
+-- 'validation', 'trainingDataResult_validation' - A manifest that you supplied for training, with validation results for
+-- each line.
 newTrainingDataResult ::
   TrainingDataResult
 newTrainingDataResult =
@@ -66,17 +66,17 @@ newTrainingDataResult =
       validation = Prelude.Nothing
     }
 
--- | The training assets that you supplied for training.
+-- | The training data that you supplied.
 trainingDataResult_input :: Lens.Lens' TrainingDataResult (Prelude.Maybe TrainingData)
 trainingDataResult_input = Lens.lens (\TrainingDataResult' {input} -> input) (\s@TrainingDataResult' {} a -> s {input = a} :: TrainingDataResult)
 
--- | The images (assets) that were actually trained by Amazon Rekognition
--- Custom Labels.
+-- | Reference to images (assets) that were actually used during training
+-- with trained model predictions.
 trainingDataResult_output :: Lens.Lens' TrainingDataResult (Prelude.Maybe TrainingData)
 trainingDataResult_output = Lens.lens (\TrainingDataResult' {output} -> output) (\s@TrainingDataResult' {} a -> s {output = a} :: TrainingDataResult)
 
--- | The location of the data validation manifest. The data validation
--- manifest is created for the training dataset during model training.
+-- | A manifest that you supplied for training, with validation results for
+-- each line.
 trainingDataResult_validation :: Lens.Lens' TrainingDataResult (Prelude.Maybe ValidationData)
 trainingDataResult_validation = Lens.lens (\TrainingDataResult' {validation} -> validation) (\s@TrainingDataResult' {} a -> s {validation = a} :: TrainingDataResult)
 
@@ -100,6 +100,6 @@ instance Prelude.Hashable TrainingDataResult where
 
 instance Prelude.NFData TrainingDataResult where
   rnf TrainingDataResult' {..} =
-    Prelude.rnf input `Prelude.seq`
-      Prelude.rnf output `Prelude.seq`
-        Prelude.rnf validation
+    Prelude.rnf input
+      `Prelude.seq` Prelude.rnf output
+      `Prelude.seq` Prelude.rnf validation

@@ -19,11 +19,13 @@ module Amazonka.Rekognition.Types
 
     -- * Errors
     _AccessDeniedException,
+    _ConflictException,
     _HumanLoopQuotaExceededException,
     _IdempotentParameterMismatchException,
     _ImageTooLargeException,
     _InternalServerError,
     _InvalidImageFormatException,
+    _InvalidManifestException,
     _InvalidPaginationTokenException,
     _InvalidParameterException,
     _InvalidPolicyRevisionIdException,
@@ -36,6 +38,7 @@ module Amazonka.Rekognition.Types
     _ResourceNotFoundException,
     _ResourceNotReadyException,
     _ServiceQuotaExceededException,
+    _SessionNotFoundException,
     _ThrottlingException,
     _VideoTooLargeException,
 
@@ -48,11 +51,20 @@ module Amazonka.Rekognition.Types
     -- * CelebrityRecognitionSortBy
     CelebrityRecognitionSortBy (..),
 
+    -- * ChallengeType
+    ChallengeType (..),
+
     -- * ContentClassifier
     ContentClassifier (..),
 
+    -- * ContentModerationAggregateBy
+    ContentModerationAggregateBy (..),
+
     -- * ContentModerationSortBy
     ContentModerationSortBy (..),
+
+    -- * CustomizationFeature
+    CustomizationFeature (..),
 
     -- * DatasetStatus
     DatasetStatus (..),
@@ -75,6 +87,9 @@ module Amazonka.Rekognition.Types
     -- * FaceSearchSortBy
     FaceSearchSortBy (..),
 
+    -- * FeedbackCode
+    FeedbackCode (..),
+
     -- * GenderType
     GenderType (..),
 
@@ -93,11 +108,23 @@ module Amazonka.Rekognition.Types
     -- * LandmarkType
     LandmarkType (..),
 
+    -- * LivenessSessionStatus
+    LivenessSessionStatus (..),
+
+    -- * MediaAnalysisJobFailureCode
+    MediaAnalysisJobFailureCode (..),
+
+    -- * MediaAnalysisJobStatus
+    MediaAnalysisJobStatus (..),
+
     -- * OrientationCorrection
     OrientationCorrection (..),
 
     -- * PersonTrackingSortBy
     PersonTrackingSortBy (..),
+
+    -- * ProjectAutoUpdate
+    ProjectAutoUpdate (..),
 
     -- * ProjectStatus
     ProjectStatus (..),
@@ -129,6 +156,21 @@ module Amazonka.Rekognition.Types
     -- * TextTypes
     TextTypes (..),
 
+    -- * UnsearchedFaceReason
+    UnsearchedFaceReason (..),
+
+    -- * UnsuccessfulFaceAssociationReason
+    UnsuccessfulFaceAssociationReason (..),
+
+    -- * UnsuccessfulFaceDeletionReason
+    UnsuccessfulFaceDeletionReason (..),
+
+    -- * UnsuccessfulFaceDisassociationReason
+    UnsuccessfulFaceDisassociationReason (..),
+
+    -- * UserStatus
+    UserStatus (..),
+
     -- * VideoColorRange
     VideoColorRange (..),
 
@@ -146,6 +188,11 @@ module Amazonka.Rekognition.Types
     newAsset,
     asset_groundTruthManifest,
 
+    -- * AssociatedFace
+    AssociatedFace (..),
+    newAssociatedFace,
+    associatedFace_faceId,
+
     -- * AudioMetadata
     AudioMetadata (..),
     newAudioMetadata,
@@ -153,6 +200,13 @@ module Amazonka.Rekognition.Types
     audioMetadata_durationMillis,
     audioMetadata_numberOfChannels,
     audioMetadata_sampleRate,
+
+    -- * AuditImage
+    AuditImage (..),
+    newAuditImage,
+    auditImage_boundingBox,
+    auditImage_bytes,
+    auditImage_s3Object,
 
     -- * Beard
     Beard (..),
@@ -201,6 +255,18 @@ module Amazonka.Rekognition.Types
     celebrityRecognition_celebrity,
     celebrityRecognition_timestamp,
 
+    -- * Challenge
+    Challenge (..),
+    newChallenge,
+    challenge_type,
+    challenge_version,
+
+    -- * ChallengePreference
+    ChallengePreference (..),
+    newChallengePreference,
+    challengePreference_versions,
+    challengePreference_type,
+
     -- * CompareFacesMatch
     CompareFacesMatch (..),
     newCompareFacesMatch,
@@ -239,8 +305,18 @@ module Amazonka.Rekognition.Types
     -- * ContentModerationDetection
     ContentModerationDetection (..),
     newContentModerationDetection,
+    contentModerationDetection_contentTypes,
+    contentModerationDetection_durationMillis,
+    contentModerationDetection_endTimestampMillis,
     contentModerationDetection_moderationLabel,
+    contentModerationDetection_startTimestampMillis,
     contentModerationDetection_timestamp,
+
+    -- * ContentType
+    ContentType (..),
+    newContentType,
+    contentType_confidence,
+    contentType_name,
 
     -- * CoversBodyPart
     CoversBodyPart (..),
@@ -248,12 +324,29 @@ module Amazonka.Rekognition.Types
     coversBodyPart_confidence,
     coversBodyPart_value,
 
+    -- * CreateFaceLivenessSessionRequestSettings
+    CreateFaceLivenessSessionRequestSettings (..),
+    newCreateFaceLivenessSessionRequestSettings,
+    createFaceLivenessSessionRequestSettings_auditImagesLimit,
+    createFaceLivenessSessionRequestSettings_challengePreferences,
+    createFaceLivenessSessionRequestSettings_outputConfig,
+
     -- * CustomLabel
     CustomLabel (..),
     newCustomLabel,
     customLabel_confidence,
     customLabel_geometry,
     customLabel_name,
+
+    -- * CustomizationFeatureConfig
+    CustomizationFeatureConfig (..),
+    newCustomizationFeatureConfig,
+    customizationFeatureConfig_contentModeration,
+
+    -- * CustomizationFeatureContentModerationConfig
+    CustomizationFeatureContentModerationConfig (..),
+    newCustomizationFeatureContentModerationConfig,
+    customizationFeatureContentModerationConfig_confidenceThreshold,
 
     -- * DatasetChanges
     DatasetChanges (..),
@@ -357,6 +450,11 @@ module Amazonka.Rekognition.Types
     detectionFilter_minBoundingBoxWidth,
     detectionFilter_minConfidence,
 
+    -- * DisassociatedFace
+    DisassociatedFace (..),
+    newDisassociatedFace,
+    disassociatedFace_faceId,
+
     -- * DistributeDataset
     DistributeDataset (..),
     newDistributeDataset,
@@ -393,6 +491,13 @@ module Amazonka.Rekognition.Types
     evaluationResult_f1Score,
     evaluationResult_summary,
 
+    -- * EyeDirection
+    EyeDirection (..),
+    newEyeDirection,
+    eyeDirection_confidence,
+    eyeDirection_pitch,
+    eyeDirection_yaw,
+
     -- * EyeOpen
     EyeOpen (..),
     newEyeOpen,
@@ -414,6 +519,7 @@ module Amazonka.Rekognition.Types
     face_faceId,
     face_imageId,
     face_indexFacesModelVersion,
+    face_userId,
 
     -- * FaceDetail
     FaceDetail (..),
@@ -423,8 +529,10 @@ module Amazonka.Rekognition.Types
     faceDetail_boundingBox,
     faceDetail_confidence,
     faceDetail_emotions,
+    faceDetail_eyeDirection,
     faceDetail_eyeglasses,
     faceDetail_eyesOpen,
+    faceDetail_faceOccluded,
     faceDetail_gender,
     faceDetail_landmarks,
     faceDetail_mouthOpen,
@@ -446,6 +554,12 @@ module Amazonka.Rekognition.Types
     faceMatch_face,
     faceMatch_similarity,
 
+    -- * FaceOccluded
+    FaceOccluded (..),
+    newFaceOccluded,
+    faceOccluded_confidence,
+    faceOccluded_value,
+
     -- * FaceRecord
     FaceRecord (..),
     newFaceRecord,
@@ -457,6 +571,12 @@ module Amazonka.Rekognition.Types
     newFaceSearchSettings,
     faceSearchSettings_collectionId,
     faceSearchSettings_faceMatchThreshold,
+
+    -- * FeedbackItem
+    FeedbackItem (..),
+    newFeedbackItem,
+    feedbackItem_code,
+    feedbackItem_message,
 
     -- * Gender
     Gender (..),
@@ -477,6 +597,18 @@ module Amazonka.Rekognition.Types
     newGeometry,
     geometry_boundingBox,
     geometry_polygon,
+
+    -- * GetContentModerationRequestMetadata
+    GetContentModerationRequestMetadata (..),
+    newGetContentModerationRequestMetadata,
+    getContentModerationRequestMetadata_aggregateBy,
+    getContentModerationRequestMetadata_sortBy,
+
+    -- * GetLabelDetectionRequestMetadata
+    GetLabelDetectionRequestMetadata (..),
+    newGetLabelDetectionRequestMetadata,
+    getLabelDetectionRequestMetadata_aggregateBy,
+    getLabelDetectionRequestMetadata_sortBy,
 
     -- * GroundTruthManifest
     GroundTruthManifest (..),
@@ -583,12 +715,85 @@ module Amazonka.Rekognition.Types
     landmark_x,
     landmark_y,
 
+    -- * LivenessOutputConfig
+    LivenessOutputConfig (..),
+    newLivenessOutputConfig,
+    livenessOutputConfig_s3KeyPrefix,
+    livenessOutputConfig_s3Bucket,
+
+    -- * MatchedUser
+    MatchedUser (..),
+    newMatchedUser,
+    matchedUser_userId,
+    matchedUser_userStatus,
+
+    -- * MediaAnalysisDetectModerationLabelsConfig
+    MediaAnalysisDetectModerationLabelsConfig (..),
+    newMediaAnalysisDetectModerationLabelsConfig,
+    mediaAnalysisDetectModerationLabelsConfig_minConfidence,
+    mediaAnalysisDetectModerationLabelsConfig_projectVersion,
+
+    -- * MediaAnalysisInput
+    MediaAnalysisInput (..),
+    newMediaAnalysisInput,
+    mediaAnalysisInput_s3Object,
+
+    -- * MediaAnalysisJobDescription
+    MediaAnalysisJobDescription (..),
+    newMediaAnalysisJobDescription,
+    mediaAnalysisJobDescription_completionTimestamp,
+    mediaAnalysisJobDescription_failureDetails,
+    mediaAnalysisJobDescription_jobName,
+    mediaAnalysisJobDescription_kmsKeyId,
+    mediaAnalysisJobDescription_manifestSummary,
+    mediaAnalysisJobDescription_results,
+    mediaAnalysisJobDescription_jobId,
+    mediaAnalysisJobDescription_operationsConfig,
+    mediaAnalysisJobDescription_status,
+    mediaAnalysisJobDescription_creationTimestamp,
+    mediaAnalysisJobDescription_input,
+    mediaAnalysisJobDescription_outputConfig,
+
+    -- * MediaAnalysisJobFailureDetails
+    MediaAnalysisJobFailureDetails (..),
+    newMediaAnalysisJobFailureDetails,
+    mediaAnalysisJobFailureDetails_code,
+    mediaAnalysisJobFailureDetails_message,
+
+    -- * MediaAnalysisManifestSummary
+    MediaAnalysisManifestSummary (..),
+    newMediaAnalysisManifestSummary,
+    mediaAnalysisManifestSummary_s3Object,
+
+    -- * MediaAnalysisModelVersions
+    MediaAnalysisModelVersions (..),
+    newMediaAnalysisModelVersions,
+    mediaAnalysisModelVersions_moderation,
+
+    -- * MediaAnalysisOperationsConfig
+    MediaAnalysisOperationsConfig (..),
+    newMediaAnalysisOperationsConfig,
+    mediaAnalysisOperationsConfig_detectModerationLabels,
+
+    -- * MediaAnalysisOutputConfig
+    MediaAnalysisOutputConfig (..),
+    newMediaAnalysisOutputConfig,
+    mediaAnalysisOutputConfig_s3KeyPrefix,
+    mediaAnalysisOutputConfig_s3Bucket,
+
+    -- * MediaAnalysisResults
+    MediaAnalysisResults (..),
+    newMediaAnalysisResults,
+    mediaAnalysisResults_modelVersions,
+    mediaAnalysisResults_s3Object,
+
     -- * ModerationLabel
     ModerationLabel (..),
     newModerationLabel,
     moderationLabel_confidence,
     moderationLabel_name,
     moderationLabel_parentName,
+    moderationLabel_taxonomyLevel,
 
     -- * MouthOpen
     MouthOpen (..),
@@ -655,8 +860,10 @@ module Amazonka.Rekognition.Types
     -- * ProjectDescription
     ProjectDescription (..),
     newProjectDescription,
+    projectDescription_autoUpdate,
     projectDescription_creationTimestamp,
     projectDescription_datasets,
+    projectDescription_feature,
     projectDescription_projectArn,
     projectDescription_status,
 
@@ -673,9 +880,12 @@ module Amazonka.Rekognition.Types
     -- * ProjectVersionDescription
     ProjectVersionDescription (..),
     newProjectVersionDescription,
+    projectVersionDescription_baseModelVersion,
     projectVersionDescription_billableTrainingTimeInSeconds,
     projectVersionDescription_creationTimestamp,
     projectVersionDescription_evaluationResult,
+    projectVersionDescription_feature,
+    projectVersionDescription_featureConfig,
     projectVersionDescription_kmsKeyId,
     projectVersionDescription_manifestSummary,
     projectVersionDescription_maxInferenceUnits,
@@ -688,6 +898,7 @@ module Amazonka.Rekognition.Types
     projectVersionDescription_testingDataResult,
     projectVersionDescription_trainingDataResult,
     projectVersionDescription_trainingEndTimestamp,
+    projectVersionDescription_versionDescription,
 
     -- * ProtectiveEquipmentBodyPart
     ProtectiveEquipmentBodyPart (..),
@@ -736,6 +947,21 @@ module Amazonka.Rekognition.Types
     s3Object_name,
     s3Object_version,
 
+    -- * SearchedFace
+    SearchedFace (..),
+    newSearchedFace,
+    searchedFace_faceId,
+
+    -- * SearchedFaceDetails
+    SearchedFaceDetails (..),
+    newSearchedFaceDetails,
+    searchedFaceDetails_faceDetail,
+
+    -- * SearchedUser
+    SearchedUser (..),
+    newSearchedUser,
+    searchedUser_userId,
+
     -- * SegmentDetection
     SegmentDetection (..),
     newSegmentDetection,
@@ -757,6 +983,11 @@ module Amazonka.Rekognition.Types
     newSegmentTypeInfo,
     segmentTypeInfo_modelVersion,
     segmentTypeInfo_type,
+
+    -- * SessionMetadata
+    SessionMetadata (..),
+    newSessionMetadata,
+    sessionMetadata_sDKType,
 
     -- * ShotSegment
     ShotSegment (..),
@@ -905,10 +1136,56 @@ module Amazonka.Rekognition.Types
     unindexedFace_faceDetail,
     unindexedFace_reasons,
 
+    -- * UnsearchedFace
+    UnsearchedFace (..),
+    newUnsearchedFace,
+    unsearchedFace_faceDetails,
+    unsearchedFace_reasons,
+
+    -- * UnsuccessfulFaceAssociation
+    UnsuccessfulFaceAssociation (..),
+    newUnsuccessfulFaceAssociation,
+    unsuccessfulFaceAssociation_confidence,
+    unsuccessfulFaceAssociation_faceId,
+    unsuccessfulFaceAssociation_reasons,
+    unsuccessfulFaceAssociation_userId,
+
+    -- * UnsuccessfulFaceDeletion
+    UnsuccessfulFaceDeletion (..),
+    newUnsuccessfulFaceDeletion,
+    unsuccessfulFaceDeletion_faceId,
+    unsuccessfulFaceDeletion_reasons,
+    unsuccessfulFaceDeletion_userId,
+
+    -- * UnsuccessfulFaceDisassociation
+    UnsuccessfulFaceDisassociation (..),
+    newUnsuccessfulFaceDisassociation,
+    unsuccessfulFaceDisassociation_faceId,
+    unsuccessfulFaceDisassociation_reasons,
+    unsuccessfulFaceDisassociation_userId,
+
+    -- * User
+    User (..),
+    newUser,
+    user_userId,
+    user_userStatus,
+
+    -- * UserMatch
+    UserMatch (..),
+    newUserMatch,
+    userMatch_similarity,
+    userMatch_user,
+
     -- * ValidationData
     ValidationData (..),
     newValidationData,
     validationData_assets,
+
+    -- * Versions
+    Versions (..),
+    newVersions,
+    versions_maximum,
+    versions_minimum,
 
     -- * Video
     Video (..),
@@ -933,8 +1210,10 @@ import qualified Amazonka.Core.Lens.Internal as Lens
 import qualified Amazonka.Prelude as Prelude
 import Amazonka.Rekognition.Types.AgeRange
 import Amazonka.Rekognition.Types.Asset
+import Amazonka.Rekognition.Types.AssociatedFace
 import Amazonka.Rekognition.Types.Attribute
 import Amazonka.Rekognition.Types.AudioMetadata
+import Amazonka.Rekognition.Types.AuditImage
 import Amazonka.Rekognition.Types.Beard
 import Amazonka.Rekognition.Types.BlackFrame
 import Amazonka.Rekognition.Types.BodyPart
@@ -943,16 +1222,25 @@ import Amazonka.Rekognition.Types.Celebrity
 import Amazonka.Rekognition.Types.CelebrityDetail
 import Amazonka.Rekognition.Types.CelebrityRecognition
 import Amazonka.Rekognition.Types.CelebrityRecognitionSortBy
+import Amazonka.Rekognition.Types.Challenge
+import Amazonka.Rekognition.Types.ChallengePreference
+import Amazonka.Rekognition.Types.ChallengeType
 import Amazonka.Rekognition.Types.CompareFacesMatch
 import Amazonka.Rekognition.Types.ComparedFace
 import Amazonka.Rekognition.Types.ComparedSourceImageFace
 import Amazonka.Rekognition.Types.ConnectedHomeSettings
 import Amazonka.Rekognition.Types.ConnectedHomeSettingsForUpdate
 import Amazonka.Rekognition.Types.ContentClassifier
+import Amazonka.Rekognition.Types.ContentModerationAggregateBy
 import Amazonka.Rekognition.Types.ContentModerationDetection
 import Amazonka.Rekognition.Types.ContentModerationSortBy
+import Amazonka.Rekognition.Types.ContentType
 import Amazonka.Rekognition.Types.CoversBodyPart
+import Amazonka.Rekognition.Types.CreateFaceLivenessSessionRequestSettings
 import Amazonka.Rekognition.Types.CustomLabel
+import Amazonka.Rekognition.Types.CustomizationFeature
+import Amazonka.Rekognition.Types.CustomizationFeatureConfig
+import Amazonka.Rekognition.Types.CustomizationFeatureContentModerationConfig
 import Amazonka.Rekognition.Types.DatasetChanges
 import Amazonka.Rekognition.Types.DatasetDescription
 import Amazonka.Rekognition.Types.DatasetLabelDescription
@@ -972,12 +1260,14 @@ import Amazonka.Rekognition.Types.DetectLabelsImageQuality
 import Amazonka.Rekognition.Types.DetectLabelsSettings
 import Amazonka.Rekognition.Types.DetectTextFilters
 import Amazonka.Rekognition.Types.DetectionFilter
+import Amazonka.Rekognition.Types.DisassociatedFace
 import Amazonka.Rekognition.Types.DistributeDataset
 import Amazonka.Rekognition.Types.DominantColor
 import Amazonka.Rekognition.Types.Emotion
 import Amazonka.Rekognition.Types.EmotionName
 import Amazonka.Rekognition.Types.EquipmentDetection
 import Amazonka.Rekognition.Types.EvaluationResult
+import Amazonka.Rekognition.Types.EyeDirection
 import Amazonka.Rekognition.Types.EyeOpen
 import Amazonka.Rekognition.Types.Eyeglasses
 import Amazonka.Rekognition.Types.Face
@@ -985,13 +1275,18 @@ import Amazonka.Rekognition.Types.FaceAttributes
 import Amazonka.Rekognition.Types.FaceDetail
 import Amazonka.Rekognition.Types.FaceDetection
 import Amazonka.Rekognition.Types.FaceMatch
+import Amazonka.Rekognition.Types.FaceOccluded
 import Amazonka.Rekognition.Types.FaceRecord
 import Amazonka.Rekognition.Types.FaceSearchSettings
 import Amazonka.Rekognition.Types.FaceSearchSortBy
+import Amazonka.Rekognition.Types.FeedbackCode
+import Amazonka.Rekognition.Types.FeedbackItem
 import Amazonka.Rekognition.Types.Gender
 import Amazonka.Rekognition.Types.GenderType
 import Amazonka.Rekognition.Types.GeneralLabelsSettings
 import Amazonka.Rekognition.Types.Geometry
+import Amazonka.Rekognition.Types.GetContentModerationRequestMetadata
+import Amazonka.Rekognition.Types.GetLabelDetectionRequestMetadata
 import Amazonka.Rekognition.Types.GroundTruthManifest
 import Amazonka.Rekognition.Types.HumanLoopActivationOutput
 import Amazonka.Rekognition.Types.HumanLoopConfig
@@ -1014,6 +1309,20 @@ import Amazonka.Rekognition.Types.LabelDetectionSettings
 import Amazonka.Rekognition.Types.LabelDetectionSortBy
 import Amazonka.Rekognition.Types.Landmark
 import Amazonka.Rekognition.Types.LandmarkType
+import Amazonka.Rekognition.Types.LivenessOutputConfig
+import Amazonka.Rekognition.Types.LivenessSessionStatus
+import Amazonka.Rekognition.Types.MatchedUser
+import Amazonka.Rekognition.Types.MediaAnalysisDetectModerationLabelsConfig
+import Amazonka.Rekognition.Types.MediaAnalysisInput
+import Amazonka.Rekognition.Types.MediaAnalysisJobDescription
+import Amazonka.Rekognition.Types.MediaAnalysisJobFailureCode
+import Amazonka.Rekognition.Types.MediaAnalysisJobFailureDetails
+import Amazonka.Rekognition.Types.MediaAnalysisJobStatus
+import Amazonka.Rekognition.Types.MediaAnalysisManifestSummary
+import Amazonka.Rekognition.Types.MediaAnalysisModelVersions
+import Amazonka.Rekognition.Types.MediaAnalysisOperationsConfig
+import Amazonka.Rekognition.Types.MediaAnalysisOutputConfig
+import Amazonka.Rekognition.Types.MediaAnalysisResults
 import Amazonka.Rekognition.Types.ModerationLabel
 import Amazonka.Rekognition.Types.MouthOpen
 import Amazonka.Rekognition.Types.Mustache
@@ -1027,6 +1336,7 @@ import Amazonka.Rekognition.Types.PersonMatch
 import Amazonka.Rekognition.Types.PersonTrackingSortBy
 import Amazonka.Rekognition.Types.Point
 import Amazonka.Rekognition.Types.Pose
+import Amazonka.Rekognition.Types.ProjectAutoUpdate
 import Amazonka.Rekognition.Types.ProjectDescription
 import Amazonka.Rekognition.Types.ProjectPolicy
 import Amazonka.Rekognition.Types.ProjectStatus
@@ -1042,9 +1352,13 @@ import Amazonka.Rekognition.Types.Reason
 import Amazonka.Rekognition.Types.RegionOfInterest
 import Amazonka.Rekognition.Types.S3Destination
 import Amazonka.Rekognition.Types.S3Object
+import Amazonka.Rekognition.Types.SearchedFace
+import Amazonka.Rekognition.Types.SearchedFaceDetails
+import Amazonka.Rekognition.Types.SearchedUser
 import Amazonka.Rekognition.Types.SegmentDetection
 import Amazonka.Rekognition.Types.SegmentType
 import Amazonka.Rekognition.Types.SegmentTypeInfo
+import Amazonka.Rekognition.Types.SessionMetadata
 import Amazonka.Rekognition.Types.ShotSegment
 import Amazonka.Rekognition.Types.Smile
 import Amazonka.Rekognition.Types.StartSegmentDetectionFilters
@@ -1074,7 +1388,19 @@ import Amazonka.Rekognition.Types.TextTypes
 import Amazonka.Rekognition.Types.TrainingData
 import Amazonka.Rekognition.Types.TrainingDataResult
 import Amazonka.Rekognition.Types.UnindexedFace
+import Amazonka.Rekognition.Types.UnsearchedFace
+import Amazonka.Rekognition.Types.UnsearchedFaceReason
+import Amazonka.Rekognition.Types.UnsuccessfulFaceAssociation
+import Amazonka.Rekognition.Types.UnsuccessfulFaceAssociationReason
+import Amazonka.Rekognition.Types.UnsuccessfulFaceDeletion
+import Amazonka.Rekognition.Types.UnsuccessfulFaceDeletionReason
+import Amazonka.Rekognition.Types.UnsuccessfulFaceDisassociation
+import Amazonka.Rekognition.Types.UnsuccessfulFaceDisassociationReason
+import Amazonka.Rekognition.Types.User
+import Amazonka.Rekognition.Types.UserMatch
+import Amazonka.Rekognition.Types.UserStatus
 import Amazonka.Rekognition.Types.ValidationData
+import Amazonka.Rekognition.Types.Versions
 import Amazonka.Rekognition.Types.Video
 import Amazonka.Rekognition.Types.VideoColorRange
 import Amazonka.Rekognition.Types.VideoJobStatus
@@ -1158,6 +1484,14 @@ _AccessDeniedException =
     defaultService
     "AccessDeniedException"
 
+-- | A User with the same Id already exists within the collection, or the
+-- update or deletion of the User caused an inconsistent state. **
+_ConflictException :: (Core.AsError a) => Lens.Fold a Core.ServiceError
+_ConflictException =
+  Core._MatchServiceError
+    defaultService
+    "ConflictException"
+
 -- | The number of in-progress human reviews you have has exceeded the number
 -- allowed.
 _HumanLoopQuotaExceededException :: (Core.AsError a) => Lens.Fold a Core.ServiceError
@@ -1199,6 +1533,14 @@ _InvalidImageFormatException =
     defaultService
     "InvalidImageFormatException"
 
+-- | Indicates that a provided manifest file is empty or larger than the
+-- allowed limit.
+_InvalidManifestException :: (Core.AsError a) => Lens.Fold a Core.ServiceError
+_InvalidManifestException =
+  Core._MatchServiceError
+    defaultService
+    "InvalidManifestException"
+
 -- | Pagination token in the request is not valid.
 _InvalidPaginationTokenException :: (Core.AsError a) => Lens.Fold a Core.ServiceError
 _InvalidPaginationTokenException =
@@ -1230,11 +1572,10 @@ _InvalidS3ObjectException =
     "InvalidS3ObjectException"
 
 -- | An Amazon Rekognition service limit was exceeded. For example, if you
--- start too many Amazon Rekognition Video jobs concurrently, calls to
--- start operations (@StartLabelDetection@, for example) will raise a
--- @LimitExceededException@ exception (HTTP status code: 400) until the
--- number of concurrently running jobs is below the Amazon Rekognition
--- service limit.
+-- start too many jobs concurrently, subsequent calls to start operations
+-- (ex: @StartLabelDetection@) will raise a @LimitExceededException@
+-- exception (HTTP status code: 400) until the number of concurrently
+-- running jobs is below the Amazon Rekognition service limit.
 _LimitExceededException :: (Core.AsError a) => Lens.Fold a Core.ServiceError
 _LimitExceededException =
   Core._MatchServiceError
@@ -1295,6 +1636,13 @@ _ServiceQuotaExceededException =
   Core._MatchServiceError
     defaultService
     "ServiceQuotaExceededException"
+
+-- | Occurs when a given sessionId is not found.
+_SessionNotFoundException :: (Core.AsError a) => Lens.Fold a Core.ServiceError
+_SessionNotFoundException =
+  Core._MatchServiceError
+    defaultService
+    "SessionNotFoundException"
 
 -- | Amazon Rekognition is temporarily unable to process the request. Try
 -- your call again.

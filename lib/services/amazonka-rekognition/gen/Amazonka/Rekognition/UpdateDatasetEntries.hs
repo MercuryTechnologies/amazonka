@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Adds or updates one or more entries (images) in a dataset. An entry is a
 -- JSON Line which contains the information for a single image, including
 -- the image location, assigned labels, and object location bounding boxes.
@@ -137,8 +139,8 @@ instance Prelude.Hashable UpdateDatasetEntries where
 
 instance Prelude.NFData UpdateDatasetEntries where
   rnf UpdateDatasetEntries' {..} =
-    Prelude.rnf datasetArn `Prelude.seq`
-      Prelude.rnf changes
+    Prelude.rnf datasetArn
+      `Prelude.seq` Prelude.rnf changes
 
 instance Data.ToHeaders UpdateDatasetEntries where
   toHeaders =

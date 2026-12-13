@@ -49,15 +49,16 @@
 -- filters. For more information on filtering see
 -- <https://docs.aws.amazon.com/rekognition/latest/dg/labels-detect-labels-image.html Detecting Labels in an Image>.
 --
--- You can specify @MinConfidence@ to control the confidence threshold for
--- the labels returned. The default is 55%. You can also add the
--- @MaxLabels@ parameter to limit the number of labels returned. The
--- default and upper limit is 1000 labels.
+-- When getting labels, you can specify @MinConfidence@ to control the
+-- confidence threshold for the labels returned. The default is 55%. You
+-- can also add the @MaxLabels@ parameter to limit the number of labels
+-- returned. The default and upper limit is 1000 labels. These arguments
+-- are only valid when supplying GENERAL_LABELS as a feature type.
 --
 -- __Response Elements__
 --
 -- For each object, scene, and concept the API returns one or more labels.
--- The API returns the following types of information regarding labels:
+-- The API returns the following types of information about labels:
 --
 -- -   Name - The name of the detected label.
 --
@@ -129,8 +130,7 @@
 -- If the object detected is a person, the operation doesn\'t provide the
 -- same facial details that the DetectFaces operation provides.
 --
--- This is a stateless API operation. That is, the operation does not
--- persist any data.
+-- This is a stateless API operation that doesn\'t return any data.
 --
 -- This operation requires permissions to perform the
 -- @rekognition:DetectLabels@ action.
@@ -176,19 +176,24 @@ data DetectLabels = DetectLabels'
     features :: Prelude.Maybe [DetectLabelsFeatureName],
     -- | Maximum number of labels you want the service to return in the response.
     -- The service returns the specified number of highest confidence labels.
+    -- Only valid when GENERAL_LABELS is specified as a feature type in the
+    -- Feature input parameter.
     maxLabels :: Prelude.Maybe Prelude.Natural,
     -- | Specifies the minimum confidence level for the labels to return. Amazon
     -- Rekognition doesn\'t return any labels with confidence lower than this
     -- specified value.
     --
     -- If @MinConfidence@ is not specified, the operation returns labels with a
-    -- confidence values greater than or equal to 55 percent.
+    -- confidence values greater than or equal to 55 percent. Only valid when
+    -- GENERAL_LABELS is specified as a feature type in the Feature input
+    -- parameter.
     minConfidence :: Prelude.Maybe Prelude.Double,
     -- | A list of the filters to be applied to returned detected labels and
     -- image properties. Specified filters can be inclusive, exclusive, or a
     -- combination of both. Filters can be used for individual labels or label
     -- categories. The exact label names or label categories must be supplied.
-    -- For a full list of labels and label categories, see LINK HERE.
+    -- For a full list of labels and label categories, see
+    -- <https://docs.aws.amazon.com/rekognition/latest/dg/labels.html Detecting labels>.
     settings :: Prelude.Maybe DetectLabelsSettings,
     -- | The input image as base64-encoded bytes or an S3 object. If you use the
     -- AWS CLI to call Amazon Rekognition operations, passing image bytes is
@@ -217,19 +222,24 @@ data DetectLabels = DetectLabels'
 --
 -- 'maxLabels', 'detectLabels_maxLabels' - Maximum number of labels you want the service to return in the response.
 -- The service returns the specified number of highest confidence labels.
+-- Only valid when GENERAL_LABELS is specified as a feature type in the
+-- Feature input parameter.
 --
 -- 'minConfidence', 'detectLabels_minConfidence' - Specifies the minimum confidence level for the labels to return. Amazon
 -- Rekognition doesn\'t return any labels with confidence lower than this
 -- specified value.
 --
 -- If @MinConfidence@ is not specified, the operation returns labels with a
--- confidence values greater than or equal to 55 percent.
+-- confidence values greater than or equal to 55 percent. Only valid when
+-- GENERAL_LABELS is specified as a feature type in the Feature input
+-- parameter.
 --
 -- 'settings', 'detectLabels_settings' - A list of the filters to be applied to returned detected labels and
 -- image properties. Specified filters can be inclusive, exclusive, or a
 -- combination of both. Filters can be used for individual labels or label
 -- categories. The exact label names or label categories must be supplied.
--- For a full list of labels and label categories, see LINK HERE.
+-- For a full list of labels and label categories, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/labels.html Detecting labels>.
 --
 -- 'image', 'detectLabels_image' - The input image as base64-encoded bytes or an S3 object. If you use the
 -- AWS CLI to call Amazon Rekognition operations, passing image bytes is
@@ -261,6 +271,8 @@ detectLabels_features = Lens.lens (\DetectLabels' {features} -> features) (\s@De
 
 -- | Maximum number of labels you want the service to return in the response.
 -- The service returns the specified number of highest confidence labels.
+-- Only valid when GENERAL_LABELS is specified as a feature type in the
+-- Feature input parameter.
 detectLabels_maxLabels :: Lens.Lens' DetectLabels (Prelude.Maybe Prelude.Natural)
 detectLabels_maxLabels = Lens.lens (\DetectLabels' {maxLabels} -> maxLabels) (\s@DetectLabels' {} a -> s {maxLabels = a} :: DetectLabels)
 
@@ -269,7 +281,9 @@ detectLabels_maxLabels = Lens.lens (\DetectLabels' {maxLabels} -> maxLabels) (\s
 -- specified value.
 --
 -- If @MinConfidence@ is not specified, the operation returns labels with a
--- confidence values greater than or equal to 55 percent.
+-- confidence values greater than or equal to 55 percent. Only valid when
+-- GENERAL_LABELS is specified as a feature type in the Feature input
+-- parameter.
 detectLabels_minConfidence :: Lens.Lens' DetectLabels (Prelude.Maybe Prelude.Double)
 detectLabels_minConfidence = Lens.lens (\DetectLabels' {minConfidence} -> minConfidence) (\s@DetectLabels' {} a -> s {minConfidence = a} :: DetectLabels)
 
@@ -277,7 +291,8 @@ detectLabels_minConfidence = Lens.lens (\DetectLabels' {minConfidence} -> minCon
 -- image properties. Specified filters can be inclusive, exclusive, or a
 -- combination of both. Filters can be used for individual labels or label
 -- categories. The exact label names or label categories must be supplied.
--- For a full list of labels and label categories, see LINK HERE.
+-- For a full list of labels and label categories, see
+-- <https://docs.aws.amazon.com/rekognition/latest/dg/labels.html Detecting labels>.
 detectLabels_settings :: Lens.Lens' DetectLabels (Prelude.Maybe DetectLabelsSettings)
 detectLabels_settings = Lens.lens (\DetectLabels' {settings} -> settings) (\s@DetectLabels' {} a -> s {settings = a} :: DetectLabels)
 
@@ -318,11 +333,11 @@ instance Prelude.Hashable DetectLabels where
 
 instance Prelude.NFData DetectLabels where
   rnf DetectLabels' {..} =
-    Prelude.rnf features `Prelude.seq`
-      Prelude.rnf maxLabels `Prelude.seq`
-        Prelude.rnf minConfidence `Prelude.seq`
-          Prelude.rnf settings `Prelude.seq`
-            Prelude.rnf image
+    Prelude.rnf features
+      `Prelude.seq` Prelude.rnf maxLabels
+      `Prelude.seq` Prelude.rnf minConfidence
+      `Prelude.seq` Prelude.rnf settings
+      `Prelude.seq` Prelude.rnf image
 
 instance Data.ToHeaders DetectLabels where
   toHeaders =
@@ -470,8 +485,8 @@ detectLabelsResponse_httpStatus = Lens.lens (\DetectLabelsResponse' {httpStatus}
 
 instance Prelude.NFData DetectLabelsResponse where
   rnf DetectLabelsResponse' {..} =
-    Prelude.rnf imageProperties `Prelude.seq`
-      Prelude.rnf labelModelVersion `Prelude.seq`
-        Prelude.rnf labels `Prelude.seq`
-          Prelude.rnf orientationCorrection `Prelude.seq`
-            Prelude.rnf httpStatus
+    Prelude.rnf imageProperties
+      `Prelude.seq` Prelude.rnf labelModelVersion
+      `Prelude.seq` Prelude.rnf labels
+      `Prelude.seq` Prelude.rnf orientationCorrection
+      `Prelude.seq` Prelude.rnf httpStatus

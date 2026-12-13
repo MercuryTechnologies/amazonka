@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Starts the running of the version of a model. Starting a model takes a
 -- while to complete. To check the current state of the model, use
 -- DescribeProjectVersions.
@@ -29,9 +31,6 @@
 --
 -- You are charged for the amount of time that the model is running. To
 -- stop a running model, call StopProjectVersion.
---
--- For more information, see /Running a trained Amazon Rekognition Custom
--- Labels model/ in the Amazon Rekognition Custom Labels Guide.
 --
 -- This operation requires permissions to perform the
 -- @rekognition:StartProjectVersion@ action.
@@ -75,10 +74,6 @@ data StartProjectVersion = StartProjectVersion'
     -- | The minimum number of inference units to use. A single inference unit
     -- represents 1 hour of processing.
     --
-    -- For information about the number of transactions per second (TPS) that
-    -- an inference unit can support, see /Running a trained Amazon Rekognition
-    -- Custom Labels model/ in the Amazon Rekognition Custom Labels Guide.
-    --
     -- Use a higher number to increase the TPS throughput of your model. You
     -- are charged for the number of inference units that you use.
     minInferenceUnits :: Prelude.Natural
@@ -102,10 +97,6 @@ data StartProjectVersion = StartProjectVersion'
 --
 -- 'minInferenceUnits', 'startProjectVersion_minInferenceUnits' - The minimum number of inference units to use. A single inference unit
 -- represents 1 hour of processing.
---
--- For information about the number of transactions per second (TPS) that
--- an inference unit can support, see /Running a trained Amazon Rekognition
--- Custom Labels model/ in the Amazon Rekognition Custom Labels Guide.
 --
 -- Use a higher number to increase the TPS throughput of your model. You
 -- are charged for the number of inference units that you use.
@@ -139,10 +130,6 @@ startProjectVersion_projectVersionArn = Lens.lens (\StartProjectVersion' {projec
 -- | The minimum number of inference units to use. A single inference unit
 -- represents 1 hour of processing.
 --
--- For information about the number of transactions per second (TPS) that
--- an inference unit can support, see /Running a trained Amazon Rekognition
--- Custom Labels model/ in the Amazon Rekognition Custom Labels Guide.
---
 -- Use a higher number to increase the TPS throughput of your model. You
 -- are charged for the number of inference units that you use.
 startProjectVersion_minInferenceUnits :: Lens.Lens' StartProjectVersion Prelude.Natural
@@ -171,9 +158,9 @@ instance Prelude.Hashable StartProjectVersion where
 
 instance Prelude.NFData StartProjectVersion where
   rnf StartProjectVersion' {..} =
-    Prelude.rnf maxInferenceUnits `Prelude.seq`
-      Prelude.rnf projectVersionArn `Prelude.seq`
-        Prelude.rnf minInferenceUnits
+    Prelude.rnf maxInferenceUnits
+      `Prelude.seq` Prelude.rnf projectVersionArn
+      `Prelude.seq` Prelude.rnf minInferenceUnits
 
 instance Data.ToHeaders StartProjectVersion where
   toHeaders =
@@ -250,5 +237,5 @@ startProjectVersionResponse_httpStatus = Lens.lens (\StartProjectVersionResponse
 
 instance Prelude.NFData StartProjectVersionResponse where
   rnf StartProjectVersionResponse' {..} =
-    Prelude.rnf status `Prelude.seq`
-      Prelude.rnf httpStatus
+    Prelude.rnf status
+      `Prelude.seq` Prelude.rnf httpStatus

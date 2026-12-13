@@ -20,6 +20,8 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
+-- This operation applies only to Amazon Rekognition Custom Labels.
+--
 -- Lists the entries (images) within a dataset. An entry is a JSON Line
 -- that contains the information for a single image, including the image
 -- location, assigned labels, and object location bounding boxes. For more
@@ -219,12 +221,12 @@ instance Core.AWSPager ListDatasetEntries where
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
-        Prelude.Just Prelude.$
-          rq
-            Prelude.& listDatasetEntries_nextToken
-              Lens..~ rs
-              Lens.^? listDatasetEntriesResponse_nextToken
-              Prelude.. Lens._Just
+        Prelude.Just
+          Prelude.$ rq
+          Prelude.& listDatasetEntries_nextToken
+          Lens..~ rs
+          Lens.^? listDatasetEntriesResponse_nextToken
+          Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDatasetEntries where
   type
@@ -254,13 +256,13 @@ instance Prelude.Hashable ListDatasetEntries where
 
 instance Prelude.NFData ListDatasetEntries where
   rnf ListDatasetEntries' {..} =
-    Prelude.rnf containsLabels `Prelude.seq`
-      Prelude.rnf hasErrors `Prelude.seq`
-        Prelude.rnf labeled `Prelude.seq`
-          Prelude.rnf maxResults `Prelude.seq`
-            Prelude.rnf nextToken `Prelude.seq`
-              Prelude.rnf sourceRefContains `Prelude.seq`
-                Prelude.rnf datasetArn
+    Prelude.rnf containsLabels
+      `Prelude.seq` Prelude.rnf hasErrors
+      `Prelude.seq` Prelude.rnf labeled
+      `Prelude.seq` Prelude.rnf maxResults
+      `Prelude.seq` Prelude.rnf nextToken
+      `Prelude.seq` Prelude.rnf sourceRefContains
+      `Prelude.seq` Prelude.rnf datasetArn
 
 instance Data.ToHeaders ListDatasetEntries where
   toHeaders =
@@ -358,6 +360,6 @@ listDatasetEntriesResponse_httpStatus = Lens.lens (\ListDatasetEntriesResponse' 
 
 instance Prelude.NFData ListDatasetEntriesResponse where
   rnf ListDatasetEntriesResponse' {..} =
-    Prelude.rnf datasetEntries `Prelude.seq`
-      Prelude.rnf nextToken `Prelude.seq`
-        Prelude.rnf httpStatus
+    Prelude.rnf datasetEntries
+      `Prelude.seq` Prelude.rnf nextToken
+      `Prelude.seq` Prelude.rnf httpStatus

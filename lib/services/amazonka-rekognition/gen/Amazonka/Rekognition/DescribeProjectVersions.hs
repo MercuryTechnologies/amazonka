@@ -20,10 +20,10 @@
 -- Stability   : auto-generated
 -- Portability : non-portable (GHC extensions)
 --
--- Lists and describes the versions of a model in an Amazon Rekognition
--- Custom Labels project. You can specify up to 10 model versions in
--- @ProjectVersionArns@. If you don\'t specify a value, descriptions for
--- all model versions in the project are returned.
+-- Lists and describes the versions of an Amazon Rekognition project. You
+-- can specify up to 10 model or adapter versions in @ProjectVersionArns@.
+-- If you don\'t specify a value, descriptions for all model\/adapter
+-- versions in the project are returned.
 --
 -- This operation requires permissions to perform the
 -- @rekognition:DescribeProjectVersions@ action.
@@ -66,19 +66,19 @@ data DescribeProjectVersions = DescribeProjectVersions'
     -- ValidationException error occurs. The default value is 100.
     maxResults :: Prelude.Maybe Prelude.Natural,
     -- | If the previous response was incomplete (because there is more results
-    -- to retrieve), Amazon Rekognition Custom Labels returns a pagination
-    -- token in the response. You can use this pagination token to retrieve the
-    -- next set of results.
+    -- to retrieve), Amazon Rekognition returns a pagination token in the
+    -- response. You can use this pagination token to retrieve the next set of
+    -- results.
     nextToken :: Prelude.Maybe Prelude.Text,
-    -- | A list of model version names that you want to describe. You can add up
-    -- to 10 model version names to the list. If you don\'t specify a value,
-    -- all model descriptions are returned. A version name is part of a model
-    -- (ProjectVersion) ARN. For example, @my-model.2020-01-21T09.10.15@ is the
-    -- version name in the following ARN.
+    -- | A list of model or project version names that you want to describe. You
+    -- can add up to 10 model or project version names to the list. If you
+    -- don\'t specify a value, all project version descriptions are returned. A
+    -- version name is part of a project version ARN. For example,
+    -- @my-model.2020-01-21T09.10.15@ is the version name in the following ARN.
     -- @arn:aws:rekognition:us-east-1:123456789012:project\/getting-started\/version\/@/@my-model.2020-01-21T09.10.15@/@\/1234567890123@.
     versionNames :: Prelude.Maybe (Prelude.NonEmpty Prelude.Text),
-    -- | The Amazon Resource Name (ARN) of the project that contains the models
-    -- you want to describe.
+    -- | The Amazon Resource Name (ARN) of the project that contains the
+    -- model\/adapter you want to describe.
     projectArn :: Prelude.Text
   }
   deriving (Prelude.Eq, Prelude.Read, Prelude.Show, Prelude.Generic)
@@ -96,19 +96,19 @@ data DescribeProjectVersions = DescribeProjectVersions'
 -- ValidationException error occurs. The default value is 100.
 --
 -- 'nextToken', 'describeProjectVersions_nextToken' - If the previous response was incomplete (because there is more results
--- to retrieve), Amazon Rekognition Custom Labels returns a pagination
--- token in the response. You can use this pagination token to retrieve the
--- next set of results.
+-- to retrieve), Amazon Rekognition returns a pagination token in the
+-- response. You can use this pagination token to retrieve the next set of
+-- results.
 --
--- 'versionNames', 'describeProjectVersions_versionNames' - A list of model version names that you want to describe. You can add up
--- to 10 model version names to the list. If you don\'t specify a value,
--- all model descriptions are returned. A version name is part of a model
--- (ProjectVersion) ARN. For example, @my-model.2020-01-21T09.10.15@ is the
--- version name in the following ARN.
+-- 'versionNames', 'describeProjectVersions_versionNames' - A list of model or project version names that you want to describe. You
+-- can add up to 10 model or project version names to the list. If you
+-- don\'t specify a value, all project version descriptions are returned. A
+-- version name is part of a project version ARN. For example,
+-- @my-model.2020-01-21T09.10.15@ is the version name in the following ARN.
 -- @arn:aws:rekognition:us-east-1:123456789012:project\/getting-started\/version\/@/@my-model.2020-01-21T09.10.15@/@\/1234567890123@.
 --
--- 'projectArn', 'describeProjectVersions_projectArn' - The Amazon Resource Name (ARN) of the project that contains the models
--- you want to describe.
+-- 'projectArn', 'describeProjectVersions_projectArn' - The Amazon Resource Name (ARN) of the project that contains the
+-- model\/adapter you want to describe.
 newDescribeProjectVersions ::
   -- | 'projectArn'
   Prelude.Text ->
@@ -129,23 +129,23 @@ describeProjectVersions_maxResults :: Lens.Lens' DescribeProjectVersions (Prelud
 describeProjectVersions_maxResults = Lens.lens (\DescribeProjectVersions' {maxResults} -> maxResults) (\s@DescribeProjectVersions' {} a -> s {maxResults = a} :: DescribeProjectVersions)
 
 -- | If the previous response was incomplete (because there is more results
--- to retrieve), Amazon Rekognition Custom Labels returns a pagination
--- token in the response. You can use this pagination token to retrieve the
--- next set of results.
+-- to retrieve), Amazon Rekognition returns a pagination token in the
+-- response. You can use this pagination token to retrieve the next set of
+-- results.
 describeProjectVersions_nextToken :: Lens.Lens' DescribeProjectVersions (Prelude.Maybe Prelude.Text)
 describeProjectVersions_nextToken = Lens.lens (\DescribeProjectVersions' {nextToken} -> nextToken) (\s@DescribeProjectVersions' {} a -> s {nextToken = a} :: DescribeProjectVersions)
 
--- | A list of model version names that you want to describe. You can add up
--- to 10 model version names to the list. If you don\'t specify a value,
--- all model descriptions are returned. A version name is part of a model
--- (ProjectVersion) ARN. For example, @my-model.2020-01-21T09.10.15@ is the
--- version name in the following ARN.
+-- | A list of model or project version names that you want to describe. You
+-- can add up to 10 model or project version names to the list. If you
+-- don\'t specify a value, all project version descriptions are returned. A
+-- version name is part of a project version ARN. For example,
+-- @my-model.2020-01-21T09.10.15@ is the version name in the following ARN.
 -- @arn:aws:rekognition:us-east-1:123456789012:project\/getting-started\/version\/@/@my-model.2020-01-21T09.10.15@/@\/1234567890123@.
 describeProjectVersions_versionNames :: Lens.Lens' DescribeProjectVersions (Prelude.Maybe (Prelude.NonEmpty Prelude.Text))
 describeProjectVersions_versionNames = Lens.lens (\DescribeProjectVersions' {versionNames} -> versionNames) (\s@DescribeProjectVersions' {} a -> s {versionNames = a} :: DescribeProjectVersions) Prelude.. Lens.mapping Lens.coerced
 
--- | The Amazon Resource Name (ARN) of the project that contains the models
--- you want to describe.
+-- | The Amazon Resource Name (ARN) of the project that contains the
+-- model\/adapter you want to describe.
 describeProjectVersions_projectArn :: Lens.Lens' DescribeProjectVersions Prelude.Text
 describeProjectVersions_projectArn = Lens.lens (\DescribeProjectVersions' {projectArn} -> projectArn) (\s@DescribeProjectVersions' {} a -> s {projectArn = a} :: DescribeProjectVersions)
 
@@ -164,12 +164,12 @@ instance Core.AWSPager DescribeProjectVersions where
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
-        Prelude.Just Prelude.$
-          rq
-            Prelude.& describeProjectVersions_nextToken
-              Lens..~ rs
-              Lens.^? describeProjectVersionsResponse_nextToken
-              Prelude.. Lens._Just
+        Prelude.Just
+          Prelude.$ rq
+          Prelude.& describeProjectVersions_nextToken
+          Lens..~ rs
+          Lens.^? describeProjectVersionsResponse_nextToken
+          Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeProjectVersions where
   type
@@ -199,10 +199,10 @@ instance Prelude.Hashable DescribeProjectVersions where
 
 instance Prelude.NFData DescribeProjectVersions where
   rnf DescribeProjectVersions' {..} =
-    Prelude.rnf maxResults `Prelude.seq`
-      Prelude.rnf nextToken `Prelude.seq`
-        Prelude.rnf versionNames `Prelude.seq`
-          Prelude.rnf projectArn
+    Prelude.rnf maxResults
+      `Prelude.seq` Prelude.rnf nextToken
+      `Prelude.seq` Prelude.rnf versionNames
+      `Prelude.seq` Prelude.rnf projectArn
 
 instance Data.ToHeaders DescribeProjectVersions where
   toHeaders =
@@ -239,12 +239,12 @@ instance Data.ToQuery DescribeProjectVersions where
 -- | /See:/ 'newDescribeProjectVersionsResponse' smart constructor.
 data DescribeProjectVersionsResponse = DescribeProjectVersionsResponse'
   { -- | If the previous response was incomplete (because there is more results
-    -- to retrieve), Amazon Rekognition Custom Labels returns a pagination
-    -- token in the response. You can use this pagination token to retrieve the
-    -- next set of results.
+    -- to retrieve), Amazon Rekognition returns a pagination token in the
+    -- response. You can use this pagination token to retrieve the next set of
+    -- results.
     nextToken :: Prelude.Maybe Prelude.Text,
-    -- | A list of model descriptions. The list is sorted by the creation date
-    -- and time of the model versions, latest to earliest.
+    -- | A list of project version descriptions. The list is sorted by the
+    -- creation date and time of the project versions, latest to earliest.
     projectVersionDescriptions :: Prelude.Maybe [ProjectVersionDescription],
     -- | The response's http status code.
     httpStatus :: Prelude.Int
@@ -260,12 +260,12 @@ data DescribeProjectVersionsResponse = DescribeProjectVersionsResponse'
 -- for backwards compatibility:
 --
 -- 'nextToken', 'describeProjectVersionsResponse_nextToken' - If the previous response was incomplete (because there is more results
--- to retrieve), Amazon Rekognition Custom Labels returns a pagination
--- token in the response. You can use this pagination token to retrieve the
--- next set of results.
+-- to retrieve), Amazon Rekognition returns a pagination token in the
+-- response. You can use this pagination token to retrieve the next set of
+-- results.
 --
--- 'projectVersionDescriptions', 'describeProjectVersionsResponse_projectVersionDescriptions' - A list of model descriptions. The list is sorted by the creation date
--- and time of the model versions, latest to earliest.
+-- 'projectVersionDescriptions', 'describeProjectVersionsResponse_projectVersionDescriptions' - A list of project version descriptions. The list is sorted by the
+-- creation date and time of the project versions, latest to earliest.
 --
 -- 'httpStatus', 'describeProjectVersionsResponse_httpStatus' - The response's http status code.
 newDescribeProjectVersionsResponse ::
@@ -282,14 +282,14 @@ newDescribeProjectVersionsResponse pHttpStatus_ =
     }
 
 -- | If the previous response was incomplete (because there is more results
--- to retrieve), Amazon Rekognition Custom Labels returns a pagination
--- token in the response. You can use this pagination token to retrieve the
--- next set of results.
+-- to retrieve), Amazon Rekognition returns a pagination token in the
+-- response. You can use this pagination token to retrieve the next set of
+-- results.
 describeProjectVersionsResponse_nextToken :: Lens.Lens' DescribeProjectVersionsResponse (Prelude.Maybe Prelude.Text)
 describeProjectVersionsResponse_nextToken = Lens.lens (\DescribeProjectVersionsResponse' {nextToken} -> nextToken) (\s@DescribeProjectVersionsResponse' {} a -> s {nextToken = a} :: DescribeProjectVersionsResponse)
 
--- | A list of model descriptions. The list is sorted by the creation date
--- and time of the model versions, latest to earliest.
+-- | A list of project version descriptions. The list is sorted by the
+-- creation date and time of the project versions, latest to earliest.
 describeProjectVersionsResponse_projectVersionDescriptions :: Lens.Lens' DescribeProjectVersionsResponse (Prelude.Maybe [ProjectVersionDescription])
 describeProjectVersionsResponse_projectVersionDescriptions = Lens.lens (\DescribeProjectVersionsResponse' {projectVersionDescriptions} -> projectVersionDescriptions) (\s@DescribeProjectVersionsResponse' {} a -> s {projectVersionDescriptions = a} :: DescribeProjectVersionsResponse) Prelude.. Lens.mapping Lens.coerced
 
@@ -302,6 +302,6 @@ instance
     DescribeProjectVersionsResponse
   where
   rnf DescribeProjectVersionsResponse' {..} =
-    Prelude.rnf nextToken `Prelude.seq`
-      Prelude.rnf projectVersionDescriptions `Prelude.seq`
-        Prelude.rnf httpStatus
+    Prelude.rnf nextToken
+      `Prelude.seq` Prelude.rnf projectVersionDescriptions
+      `Prelude.seq` Prelude.rnf httpStatus
